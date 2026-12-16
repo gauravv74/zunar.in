@@ -28,7 +28,8 @@ The server checks GitHub every minute. Within about a minute of the push, https:
 
 ## Server
 
-- Oracle Cloud, Ubuntu, nginx, free SSL from Let's Encrypt (certbot renews it automatically).
+- Oracle Cloud server `earn-peerpays-prod` (130.210.25.204, shared with earn.peerpays.in), nginx, free SSL from Let's Encrypt (certbot renews it automatically).
+- DNS (Hostinger): `A @ → 130.210.25.204` and `A www → 130.210.25.204`.
 - Code lives at `/var/www/zunar` on the server.
 - Deploy log: `journalctl -u zunar-deploy -n 20`
 - Force a deploy now: `sudo systemctl start zunar-deploy`
