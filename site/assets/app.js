@@ -60,7 +60,7 @@
   };
 
   // ---------- header / footer ----------
-  const NAV = [["/shop", "Shop"], ["/ayyappa", "Swamy Ayyappa"], ["/about", "Our story"], ["/help", "Help"], ["/contact", "Contact"]];
+  const NAV = [["/shop", "Shop"], ["/ayyappa", "Swamy Ayyappa"], ["/hanuman", "Hanuman Ji"], ["/about", "Our story"], ["/help", "Help"], ["/contact", "Contact"]];
 
   function header() {
     const here = location.pathname.replace(/\.html$/, "") + location.search;
@@ -98,7 +98,7 @@
           <div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;display:block">${FACET(true)}</span><span style="font-family:Syne,sans-serif;font-weight:800;font-size:20px;letter-spacing:.2em;color:#F5F1EA">ZUNAR</span></div>
           <p style="margin:0;max-width:300px;line-height:1.6">3D printed sculptures, hand‑finished in India.</p>
         </div>
-        <div class="col"><div class="ch">SHOP</div><a href="/shop">All sculptures</a><a href="/ayyappa">Swamy Ayyappa</a><a href="/contact">Custom orders</a></div>
+        <div class="col"><div class="ch">SHOP</div><a href="/shop">All sculptures</a><a href="/ayyappa">Swamy Ayyappa</a><a href="/hanuman">Floating Hanuman Ji</a><a href="/contact">Custom orders</a></div>
         <div class="col"><div class="ch">HELP</div><a href="/shipping-policy">Shipping Policy</a><a href="/refund-policy">Cancellation &amp; Refunds</a><a href="/help#care">Care guide</a><a href="/contact">Contact us</a></div>
         <div class="col"><div class="ch">FOLLOW</div><a href="${ig}" target="_blank" rel="noopener">Instagram @${esc(C.instagram)}</a>${C.whatsapp ? `<a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp ${esc(C.phone || "")}</a><a href="tel:+${C.whatsapp}">Call ${esc(C.phone || "")}</a>` : ""}${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : ""}</div>
       </div>

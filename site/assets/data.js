@@ -58,7 +58,7 @@ window.ZUNAR_PRODUCTS = [
 
   {
     id: "floating-hanuman-ji", name: "Floating Hanuman Ji", collection: "divine",
-    price: 1499, badge: "New",
+    price: 1999, badge: "New",
     sizes: [["One size", 0]],
     finishes: ["redgold"],
     images: ["/img/hanuman-1.jpg", "/img/hanuman-2.jpg", "/img/hanuman-3.jpg", "/img/hanuman-4.jpg", "/img/hanuman-5.jpg"],
