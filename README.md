@@ -56,10 +56,10 @@ Everything lives in `site/assets/data.js`:
 
 ### After changing data.js, app.js, art.js or style.css
 
-Change `?v=4` to the next number (`?v=5`) in every `site/*.html`, so browsers fetch the new file instead of a cached copy:
+Change `?v=6` to the next number (`?v=7`) in every `site/*.html`, so browsers fetch the new file instead of a cached copy:
 
 ```bash
-sed -i '' 's/?v=4/?v=5/g' site/*.html
+sed -i '' 's/?v=6/?v=7/g' site/*.html
 ```
 
 ## Payments (Razorpay)

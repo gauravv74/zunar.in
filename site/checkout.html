@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 <style>
 .co{display:flex;flex-wrap:wrap-reverse;gap:48px;padding-top:48px;padding-bottom:96px;align-items:flex-start}
 .co form{flex:1 1 460px;display:flex;flex-direction:column;gap:18px}
@@ -49,9 +49,9 @@
   </div>
 </main>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=5"></script>
-<script src="/assets/art.js?v=5"></script>
-<script src="/assets/app.js?v=5"></script>
+<script src="/assets/data.js?v=6"></script>
+<script src="/assets/art.js?v=6"></script>
+<script src="/assets/app.js?v=6"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, esc, money, media, cart } = Zunar, C = ZUNAR_CONFIG;
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="eyebrow">Order ${esc(ref)} · Paid ${money(amount / 100)}</div>
       <h1 class="h2">Thank you, ${esc(name.split(" ")[0])}. 🙏</h1>
       <p class="lead">Your payment is confirmed and your sculpture goes into the making queue today. It is printed and finished in about ${esc(C.makeDays)} days, and we'll message you with tracking when it ships.</p>
-      <p class="muted" style="margin:0">Keep your order number <b>${esc(ref)}</b> handy. Questions? DM us on Instagram <a class="link-u" href="${ig}" target="_blank" rel="noopener">@${esc(C.instagram)}</a>${C.whatsapp ? ` or <a class="link-u" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : ""}.</p>
+      <p class="muted" style="margin:0">Keep your order number <b>${esc(ref)}</b> handy. Questions? ${C.whatsapp ? `WhatsApp us at <a class="link-u" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">${esc(C.phone)}</a> or DM` : "DM"} us on Instagram <a class="link-u" href="${ig}" target="_blank" rel="noopener">@${esc(C.instagram)}</a>.</p>
       <a class="zbtn dark" href="/shop" style="align-self:flex-start">Continue shopping</a></div>`;
     scrollTo(0, 0);
   }
@@ -127,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
         handler: async (r) => {
           busy(true, "Confirming payment…");
           try { const d = await post("/api/verify-payment", r); done(d.ref, d.amount, customer.name); }
-          catch (x) { busy(false); err.textContent = `We received your payment but could not confirm it automatically (order ${o.ref}, payment ${r.razorpay_payment_id}). Please DM us on Instagram @${C.instagram} with these numbers — your money is safe.`; }
+          catch (x) { busy(false); err.textContent = `We received your payment but could not confirm it automatically (order ${o.ref}, payment ${r.razorpay_payment_id}). Please WhatsApp us at ${C.phone || "@" + C.instagram} with these numbers — your money is safe.`; }
         },
         modal: { ondismiss: () => { busy(false); err.textContent = "Payment was cancelled. You can try again."; } },
       });

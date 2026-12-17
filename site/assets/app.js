@@ -100,7 +100,7 @@
         </div>
         <div class="col"><div class="ch">SHOP</div><a href="/shop">All sculptures</a><a href="/ayyappa">Swamy Ayyappa</a><a href="/contact">Custom orders</a></div>
         <div class="col"><div class="ch">HELP</div><a href="/help#shipping">Shipping</a><a href="/help#returns">Returns</a><a href="/help#care">Care guide</a><a href="/contact">Contact</a></div>
-        <div class="col"><div class="ch">FOLLOW</div><a href="${ig}" target="_blank" rel="noopener">Instagram @${esc(C.instagram)}</a>${C.whatsapp ? `<a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<a href="mailto:${esc(C.email)}">${esc(C.email)}</a></div>
+        <div class="col"><div class="ch">FOLLOW</div><a href="${ig}" target="_blank" rel="noopener">Instagram @${esc(C.instagram)}</a>${C.whatsapp ? `<a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp ${esc(C.phone || "")}</a><a href="tel:+${C.whatsapp}">Call ${esc(C.phone || "")}</a>` : ""}${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : ""}</div>
       </div>
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #3A3A42;padding-top:24px;font-size:13px;color:#A39B8E"><span>© ${new Date().getFullYear()} Zunar · zunar.in</span><span><a href="/legal#privacy">Privacy</a> · <a href="/legal#terms">Terms</a></span></div>
     </div></footer>`;

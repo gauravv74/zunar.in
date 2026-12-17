@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 <style>
 .pd{display:flex;flex-wrap:wrap;gap:56px;padding-top:24px;padding-bottom:72px;align-items:flex-start}
 .pd-media{flex:1 1 520px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px;min-width:0}
@@ -79,9 +79,9 @@
 </main>
 <div class="sticky-buy" id="sticky"></div>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=5"></script>
-<script src="/assets/art.js?v=5"></script>
-<script src="/assets/app.js?v=5"></script>
+<script src="/assets/data.js?v=6"></script>
+<script src="/assets/art.js?v=6"></script>
+<script src="/assets/app.js?v=6"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, esc, money, media, card, cart } = Zunar, FIN = ZUNAR_FINISHES, C = ZUNAR_CONFIG;
@@ -124,6 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <div class="qty" style="margin:0"><button data-qd="-1" aria-label="Decrease" style="height:40px;width:40px">−</button><span>${qty}</span><button data-qd="1" aria-label="Increase" style="height:40px;width:40px">+</button></div>
           ${p.video ? `<a href="#making" class="link-u" style="font-size:14px">▶ Watch it being made</a>` : ""}
+          ${C.whatsapp ? `<a href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent("Hi Zunar, I have a question about " + p.name)}" target="_blank" rel="noopener" class="link-u" style="font-size:14px">💬 Ask on WhatsApp</a>` : ""}
         </div>
         <p class="lead" style="font-size:16px;margin:0">${esc(p.short)}</p>
         ${many(p.finishes) ? `<div><div class="opt-label">Finish — <span style="font-weight:400;text-transform:none;letter-spacing:0">${esc(FIN[finish].name)}</span></div>

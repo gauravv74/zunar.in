@@ -7,9 +7,10 @@ window.ZUNAR_CONFIG = {
   // WhatsApp number that receives orders: country code + number, digits only.
   // Example: "919876543210". Leave "" until you have the number ready —
   // checkout then shows the order text to copy and send by Instagram DM.
-  whatsapp: "",
+  whatsapp: "918007974088",       // WhatsApp / call number (shown as +91 80079 74088)
+  phone: "+91 80079 74088",
   instagram: "zunar.in",          // Instagram handle, without @
-  email: "hello@zunar.in",        // shown on Contact page
+  email: "",                      // leave "" to hide email everywhere
   freeShippingAbove: 2999,        // ₹ — orders at or above this ship free
   shippingFee: 149,               // ₹ — below the free-shipping amount
   makeDays: "5–7",                // days to print and finish
