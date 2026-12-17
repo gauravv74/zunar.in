@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact — Zunar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contact Zunar for orders, custom sculptures and corporate gifting.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+<div id="z-header"></div>
+<main class="zw" style="padding-bottom:96px">
+<div style="padding-top:56px;padding-bottom:24px;display:flex;flex-direction:column;gap:14px;max-width:760px">
+    <div class="eyebrow">Contact</div><h1 class="h1" style="font-size:clamp(44px,6vw,76px)">Say <i>hello.</i></h1><p class="lead">Questions about an order, a custom sculpture or gifts for your team — we usually reply within a day.</p></div>
+<div class="zg3" style="margin-top:24px" id="ways">
+  <a class="panel c-ig-card" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:8px"><div class="eyebrow">Instagram</div><div style="font-size:20px" class="c-ig"></div><div class="muted" style="font-size:14px">DM us — the fastest way to reach us.</div></a>
+  <a class="panel c-email" style="display:flex;flex-direction:column;gap:8px"><div class="eyebrow">Email</div><div style="font-size:20px" class="c-email"></div><div class="muted" style="font-size:14px">For orders, invoices and longer questions.</div></a>
+</div>
+<section class="panel" style="margin-top:48px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;border-radius:28px;padding:clamp(28px,4vw,48px)">
+  <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">Custom &amp; corporate</div>
+    <h2 class="h2" style="font-size:clamp(32px,4vw,48px)">Something made just for you</h2>
+    <p class="muted" style="margin:0;line-height:1.65">Custom sculptures, your logo in 3D, return gifts for weddings, Diwali hampers for your team. Tell us what you have in mind, how many pieces, and by when — we'll send a design idea and a quote.</p>
+  </div>
+  <div class="pmedia" style="flex:0 1 240px;aspect-ratio:1/1;border-radius:20px" id="art2"></div>
+</section>
+</main>
+<div id="z-footer"></div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const C = ZUNAR_CONFIG, money = Zunar.money;
+  const set = (sel, v) => document.querySelectorAll(sel).forEach((e) => (e.textContent = v));
+  set(".c-make", C.makeDays); set(".c-deliv", C.deliveryDays);
+  set(".c-free", money(C.freeShippingAbove)); set(".c-fee", money(C.shippingFee));
+  set(".c-ig", "@" + C.instagram); set(".c-email", C.email);
+  document.querySelectorAll("a.c-ig").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
+  document.querySelectorAll("a.c-email").forEach((a) => (a.href = "mailto:" + C.email));
+  document.querySelectorAll("a.c-ig-card").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
+  if (C.whatsapp) document.getElementById("ways").insertAdjacentHTML("beforeend", `<a class="panel" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:8px"><div class="eyebrow">WhatsApp</div><div style="font-size:20px">+${C.whatsapp}</div><div class="muted" style="font-size:14px">Order updates and quick questions.</div></a>`);
+  document.getElementById("art2").innerHTML = ZunarArt.svg("gaanth-knot", "gold");
+});
+</script>
+</body>
+</html>

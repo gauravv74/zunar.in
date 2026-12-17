@@ -3,219 +3,176 @@
 <head>
 <meta charset="utf-8">
 <title>Zunar — 3D printed sculptures</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="description" content="3D printed sculptures, hand-finished in India. Divine, modern and busts — made to order.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="description" content="3D printed sculptures, hand-finished in India. Divine, modern and busts — made to order.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Zunar — 3D printed sculptures">
+<meta property="og:description" content="Sculpted slowly, layer by layer. Hand-finished in India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <style>
-body{margin:0;background:#F5F1EA}
-a{color:#17171B;text-decoration:none}a:hover{color:#C2410C}
-.zw{max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-.zg4{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 20px}
-.zg3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.zbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:500 15px Inter,sans-serif}
-details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
-@media (max-width:640px){.zw{padding:0 20px}.zhide{display:none!important}.zg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:64px;padding-bottom:80px}
+.hero-art{flex:1 1 440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hero-art .pmedia{border-radius:24px}
+.hero-art .tall{grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-top:28px;padding-bottom:28px}
+.colcard .pmedia{border-radius:20px}
+.step{display:flex;flex-direction:column;gap:14px}
+.step b{font-family:var(--serif);font-weight:400;font-size:44px;color:var(--kiln);line-height:1}
+.gift{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--bone)}
+.gift .pmedia{aspect-ratio:1/1;border-radius:14px}
 </style>
 </head>
 <body>
+<div id="z-header"></div>
 
-
-<div style="background: #F5F1EA; color: #17171B; font-family: Inter, sans-serif; min-height: 100vh">
-
-<svg width="0" height="0" style="position: absolute" aria-hidden="true">
-<defs>
-<symbol id="zh-facet" viewBox="0 0 120 120">
-<polygon points="14,16 106,16 14,36" fill="#3A3A42"></polygon>
-<polygon points="106,16 106,36 14,36" fill="#17171B"></polygon>
-<polygon points="74,36 106,36 14,84" fill="#FF5B2E"></polygon>
-<polygon points="106,36 46,84 14,84" fill="#C2410C"></polygon>
-<polygon points="14,84 106,84 106,104" fill="#17171B"></polygon>
-<polygon points="14,84 106,104 14,104" fill="#3A3A42"></polygon>
-</symbol>
-<symbol id="zh-facet-light" viewBox="0 0 120 120">
-<polygon points="14,16 106,16 14,36" fill="#FBF9F5"></polygon>
-<polygon points="106,16 106,36 14,36" fill="#D9D2C5"></polygon>
-<polygon points="74,36 106,36 14,84" fill="#FF5B2E"></polygon>
-<polygon points="106,36 46,84 14,84" fill="#C2410C"></polygon>
-<polygon points="14,84 106,84 106,104" fill="#D9D2C5"></polygon>
-<polygon points="14,84 106,104 14,104" fill="#FBF9F5"></polygon>
-</symbol>
-</defs>
-</svg>
-
-<!-- Announcement -->
-<div style="background: #17171B; color: #F5F1EA; font-size: 13px; text-align: center; padding: 11px 20px">Made to order in India · Hand‑finished · Free shipping above ₹[AMOUNT]</div>
-
-<!-- Header -->
-<header style="border-bottom: 1px solid #E4DCCE; background: #F5F1EA">
-<div class="zw" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; flex-wrap: wrap">
-<a href="#top" style="display: flex; align-items: center; gap: 12px" aria-label="Zunar home">
-<svg width="34" height="34" aria-hidden="true"><use href="#zh-facet"></use></svg>
-<span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.2em">ZUNAR</span>
-</a>
-<nav class="zhide" style="display: flex; gap: 32px; font-size: 15px">
-<a href="#shop">Shop all</a><a href="#divine">Divine</a><a href="#collections">Modern</a><a href="#collections">Busts &amp; Faces</a><a href="#gifts">Gifting</a><a href="#story">Our story</a>
-</nav>
-<div style="display: flex; gap: 6px">
-<button aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171B" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<button aria-label="Cart" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171B" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 016 0v2"></path></svg></button>
-</div>
-</div>
-</header>
-
+<main>
 <!-- Hero -->
-<section id="top" class="zw" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 80px">
-<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: #C2410C">3D PRINTED SCULPTURES</div>
-<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 7vw, 92px); line-height: 0.98; letter-spacing: -0.01em">Sculpted slowly,<br><i>layer by layer.</i></h1>
-<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: #4A453E">Divine forms and modern sculptures, digitally carved, printed in fine layers and finished by hand in India. Made to order, for homes that like a little quiet.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a href="#shop" class="zbtn" style="background: #17171B; color: #F5F1EA">Shop sculptures</a>
-<a href="#story" class="zbtn" style="border: 1px solid #17171B; color: #17171B">How we make them</a>
-</div>
-</div>
-<div style="flex: 1 1 440px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<div data-picture-slot style="grid-row: span 2; min-height: 100%; border-radius: 24px; background: #E8E0D3; display: flex; align-items: flex-end; padding: 20px; box-sizing: border-box; font-size: 13px; color: #5E574D">Hero: Ganesha sculpture, styled shelf</div>
-<div data-picture-slot style="aspect-ratio: 1 / 1; border-radius: 24px; background: #DDD3C3; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box; font-size: 13px; color: #5E574D">Buddha close‑up</div>
-<div data-picture-slot style="aspect-ratio: 1 / 1; border-radius: 24px; background: #3A3A42; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box; font-size: 13px; color: #E8E0D3">Layer lines detail</div>
-</div>
+<section class="zw hero">
+  <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:24px">
+    <div class="eyebrow">3D printed sculptures</div>
+    <h1 class="h1">Sculpted slowly,<br><i>layer by layer.</i></h1>
+    <p class="lead" style="max-width:460px">Divine forms and modern sculptures, digitally carved, printed in fine layers and finished by hand in India. Made to order, for homes that like a little quiet.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="/shop" class="zbtn dark">Shop sculptures</a>
+      <a href="/about" class="zbtn ghost">How we make them</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <a href="/product?id=vighnaharta-ganesha" class="pmedia tall" data-art="vighnaharta-ganesha:gold"></a>
+    <a href="/product?id=dhyana-buddha" class="pmedia" data-art="dhyana-buddha:stone"></a>
+    <a href="/product?id=lahar-wave" class="pmedia" data-art="lahar-wave:terracotta"></a>
+  </div>
 </section>
 
 <!-- Values -->
-<section style="border-top: 1px solid #E4DCCE; border-bottom: 1px solid #E4DCCE; background: #FBF9F5">
-<div class="zw" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-top: 28px; padding-bottom: 28px">
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 15px">Made to order</div><div style="font-size: 14px; color: #5E574D">Printed for you, not pulled from a shelf.</div></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 15px">Hand‑finished</div><div style="font-size: 14px; color: #5E574D">Sanded, primed and painted by hand.</div></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 15px">Plant‑based material</div><div style="font-size: 14px; color: #5E574D">Printed in PLA, made from corn starch.</div></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 15px">Gift‑ready</div><div style="font-size: 14px; color: #5E574D">Every piece ships boxed, with a note card.</div></div>
-</div>
+<section style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)">
+  <div class="zw values">
+    <div><div style="font-weight:600;font-size:15px">Made to order</div><div class="muted" style="font-size:14px;margin-top:4px">Printed for you, not pulled from a shelf.</div></div>
+    <div><div style="font-weight:600;font-size:15px">Hand‑finished</div><div class="muted" style="font-size:14px;margin-top:4px">Sanded, primed and painted by hand.</div></div>
+    <div><div style="font-weight:600;font-size:15px">Plant‑based material</div><div class="muted" style="font-size:14px;margin-top:4px">Printed in PLA, made from corn starch.</div></div>
+    <div><div style="font-weight:600;font-size:15px">Gift‑ready</div><div class="muted" style="font-size:14px;margin-top:4px">Every piece ships boxed, with a note card.</div></div>
+  </div>
 </section>
 
 <!-- Collections -->
-<section id="collections" class="zw" style="padding-top: 96px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
-<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">Shop by collection</h2>
-<a href="#shop" style="font-size: 15px; border-bottom: 1px solid #17171B; padding-bottom: 2px">View all sculptures →</a>
-</div>
-<div class="zg3">
-<a href="#divine" style="display: flex; flex-direction: column; gap: 14px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 20px; background: #E8E0D3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Divine collection</div><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 30px">Divine</span><span style="font-size: 14px; color: #5E574D">Ganesha, Buddha, Shiva, Krishna</span></div></a>
-<a href="#collections" style="display: flex; flex-direction: column; gap: 14px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 20px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Modern collection</div><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 30px">Modern</span><span style="font-size: 14px; color: #5E574D">Abstract forms, waves, knots</span></div></a>
-<a href="#collections" style="display: flex; flex-direction: column; gap: 14px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 20px; background: #D2C7B5; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4A453E">Busts &amp; Faces collection</div><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 30px">Busts &amp; Faces</span><span style="font-size: 14px; color: #5E574D">Classical heads, faces, hands</span></div></a>
-</div>
+<section class="zw" style="padding-top:96px;padding-bottom:32px">
+  <div class="sec-head"><h2 class="h2">Shop by collection</h2><a href="/shop" class="link-u">View all sculptures →</a></div>
+  <div class="zg3" id="cols"></div>
 </section>
 
-<!-- Bestsellers -->
-<section id="shop" class="zw" style="padding-top: 80px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: #C2410C">FIRST DROP</div>
-<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">The opening collection</h2>
-</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<button class="zbtn" style="border: 0; background: #17171B; color: #F5F1EA; min-height: 44px; cursor: pointer">All</button>
-<button class="zbtn" style="border: 1px solid #D2C7B5; background: transparent; color: #17171B; min-height: 44px; cursor: pointer">Divine</button>
-<button class="zbtn" style="border: 1px solid #D2C7B5; background: transparent; color: #17171B; min-height: 44px; cursor: pointer">Modern</button>
-<button class="zbtn" style="border: 1px solid #D2C7B5; background: transparent; color: #17171B; min-height: 44px; cursor: pointer">Busts</button>
-</div>
-</div>
-<div class="zg4">
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #E8E0D3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">DIVINE</div><div style="font-size: 16px; font-weight: 500">Vighnaharta Ganesha</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #E8E0D3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">DIVINE</div><div style="font-size: 16px; font-weight: 500">Dhyana Buddha</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #E8E0D3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">DIVINE</div><div style="font-size: 16px; font-weight: 500">Adiyogi Bust</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #E8E0D3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">DIVINE</div><div style="font-size: 16px; font-weight: 500">Murlidhar Krishna</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">BUSTS &amp; FACES</div><div style="font-size: 16px; font-weight: 500">Two Faces, One Thought</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">MODERN</div><div style="font-size: 16px; font-weight: 500">Lahar — Wave Form</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">MODERN</div><div style="font-size: 16px; font-weight: 500">Abhaya Hand</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-<a href="#shop" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 16px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Product photo</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #5E574D">MODERN</div><div style="font-size: 16px; font-weight: 500">Gaanth — Endless Knot</div><div style="font-size: 15px">₹[PRICE]</div></div></a>
-</div>
+<!-- Products -->
+<section class="zw section" id="shop">
+  <div class="sec-head">
+    <div style="display:flex;flex-direction:column;gap:10px"><div class="eyebrow">First drop</div><h2 class="h2">The opening collection</h2></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" id="filters"></div>
+  </div>
+  <div class="zg4" id="grid"></div>
+  <div style="text-align:center;margin-top:48px"><a href="/shop" class="zbtn ghost">See all <span id="nall"></span> sculptures</a></div>
 </section>
 
-<!-- Divine feature band -->
-<section id="divine" style="background: #17171B; color: #F5F1EA">
-<div class="zw" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 96px">
-<div data-picture-slot style="flex: 1 1 420px; aspect-ratio: 5 / 4; border-radius: 24px; background: #2A2A31; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B8B0A2">Divine collection — lifestyle photo</div>
-<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px">
-<svg width="56" height="56" aria-hidden="true"><use href="#zh-facet-light"></use></svg>
-<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1">Old stories,<br><i>new forms.</i></h2>
-<p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.65; color: #D9D2C5">Our Divine collection reimagines Ganesha, Buddha, Shiva and Krishna in clean, faceted lines — for the pooja corner, the work desk, or the shelf you look at every morning.</p>
-<a href="#shop" class="zbtn" style="background: #F5F1EA; color: #17171B; align-self: flex-start">Explore Divine</a>
-</div>
-</div>
+<!-- Divine band -->
+<section id="divine" style="background:var(--ink);color:var(--bone)">
+  <div class="zw" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:96px;padding-bottom:96px">
+    <a href="/product?id=mahadev-bust" class="pmedia" style="flex:1 1 420px;aspect-ratio:5/4;border-radius:24px" data-art="mahadev-bust:stone:#2A2A31"></a>
+    <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:22px">
+      <h2 class="h2" style="font-size:clamp(40px,5vw,64px)">Old stories,<br><i>new forms.</i></h2>
+      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.65;color:#D9D2C5">Our Divine collection reimagines Ganesha, Buddha, Shiva and Krishna in clean, faceted lines — for the pooja corner, the work desk, or the shelf you look at every morning.</p>
+      <a href="/shop?c=divine" class="zbtn light" style="align-self:flex-start">Explore Divine</a>
+    </div>
+  </div>
 </section>
 
 <!-- Process -->
-<section id="story" class="zw" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: #C2410C">HOW A ZUNAR IS MADE</div>
-<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">From a single line to a sculpture</h2>
-</div>
-<div class="zg3">
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 20px; background: #FBF9F5; border: 1px solid #E4DCCE"><div style="font-family: 'Instrument Serif', serif; font-size: 44px; color: #C2410C; line-height: 1">01</div><div style="font-size: 19px; font-weight: 600">Sculpted digitally</div><div style="font-size: 15px; line-height: 1.6; color: #4A453E">Each form is modelled and refined on screen until every facet sits right.</div></div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 20px; background: #FBF9F5; border: 1px solid #E4DCCE"><div style="font-family: 'Instrument Serif', serif; font-size: 44px; color: #C2410C; line-height: 1">02</div><div style="font-size: 19px; font-weight: 600">Printed in layers</div><div style="font-size: 15px; line-height: 1.6; color: #4A453E">Hundreds of fine layers are built up one at a time, over many hours.</div></div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 20px; background: #FBF9F5; border: 1px solid #E4DCCE"><div style="font-family: 'Instrument Serif', serif; font-size: 44px; color: #C2410C; line-height: 1">03</div><div style="font-size: 19px; font-weight: 600">Finished by hand</div><div style="font-size: 15px; line-height: 1.6; color: #4A453E">Sanded, primed and painted, then checked and packed by the person who made it.</div></div>
-</div>
+<section class="zw section">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:40px">
+    <div class="eyebrow">How a Zunar is made</div>
+    <h2 class="h2">From a single line to a sculpture</h2>
+  </div>
+  <div class="zg3">
+    <div class="panel step"><b>01</b><div style="font-size:19px;font-weight:600">Sculpted digitally</div><div style="font-size:15px;line-height:1.6;color:var(--body)">Each form is modelled and refined on screen until every facet sits right.</div></div>
+    <div class="panel step"><b>02</b><div style="font-size:19px;font-weight:600">Printed in layers</div><div style="font-size:15px;line-height:1.6;color:var(--body)">Hundreds of fine layers are built up one at a time, over many hours.</div></div>
+    <div class="panel step"><b>03</b><div style="font-size:19px;font-weight:600">Finished by hand</div><div style="font-size:15px;line-height:1.6;color:var(--body)">Sanded, primed and painted, then checked and packed by the person who made it.</div></div>
+  </div>
 </section>
 
 <!-- Gifting -->
-<section id="gifts" style="background: #E8E0D3">
-<div class="zw" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 36px">
-<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">Gift a sculpture <i>for the moment</i></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<a href="#gifts" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: #F5F1EA"><div data-picture-slot style="aspect-ratio: 1 / 1; border-radius: 14px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Housewarming</div><span style="font-size: 17px; font-weight: 500">Housewarming →</span></a>
-<a href="#gifts" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: #F5F1EA"><div data-picture-slot style="aspect-ratio: 1 / 1; border-radius: 14px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Diwali</div><span style="font-size: 17px; font-weight: 500">Diwali &amp; festivals →</span></a>
-<a href="#gifts" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: #F5F1EA"><div data-picture-slot style="aspect-ratio: 1 / 1; border-radius: 14px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Weddings</div><span style="font-size: 17px; font-weight: 500">Weddings →</span></a>
-<a href="#gifts" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: #F5F1EA"><div data-picture-slot style="aspect-ratio: 1 / 1; border-radius: 14px; background: #DDD3C3; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5E574D">Corporate</div><span style="font-size: 17px; font-weight: 500">Corporate gifting →</span></a>
-</div>
-</div>
+<section id="gifts" style="background:var(--sand)">
+  <div class="zw" style="padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:36px">
+    <h2 class="h2">Gift a sculpture <i>for the moment</i></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <a href="/product?id=vighnaharta-ganesha" class="gift"><div class="pmedia" data-art="vighnaharta-ganesha:bone"></div><span style="font-size:17px;font-weight:500">Housewarming →</span></a>
+      <a href="/product?id=omkara" class="gift"><div class="pmedia" data-art="omkara:gold"></div><span style="font-size:17px;font-weight:500">Diwali &amp; festivals →</span></a>
+      <a href="/product?id=gaanth-knot" class="gift"><div class="pmedia" data-art="gaanth-knot:terracotta"></div><span style="font-size:17px;font-weight:500">Weddings →</span></a>
+      <a href="/contact" class="gift"><div class="pmedia" data-art="bindu-sphere:graphite"></div><span style="font-size:17px;font-weight:500">Corporate gifting →</span></a>
+    </div>
+  </div>
 </section>
 
 <!-- FAQ -->
-<section class="zw" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px">
-<h2 style="flex: 1 1 280px; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1">Before you <i>choose</i></h2>
-<div style="flex: 2 1 480px; display: flex; flex-direction: column; border-top: 1px solid #D2C7B5">
-<details style="border-bottom: 1px solid #D2C7B5; padding: 22px 0"><summary style="font-size: 18px; font-weight: 500">What are the sculptures made of?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #4A453E">They are printed in PLA, a plant‑based material, then sanded and finished by hand.</p></details>
-<details style="border-bottom: 1px solid #D2C7B5; padding: 22px 0"><summary style="font-size: 18px; font-weight: 500">How long does delivery take?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #4A453E">Every piece is made to order. It ships in [X] days and reaches most cities in [Y] days.</p></details>
-<details style="border-bottom: 1px solid #D2C7B5; padding: 22px 0"><summary style="font-size: 18px; font-weight: 500">Can I choose a colour or size?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #4A453E">Yes. Most sculptures come in several finishes and two sizes; pick them on the product page.</p></details>
-<details style="border-bottom: 1px solid #D2C7B5; padding: 22px 0"><summary style="font-size: 18px; font-weight: 500">Do you make custom sculptures?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #4A453E">We take a few custom and corporate orders each month. Write to us with your idea.</p></details>
-</div>
+<section class="zw section" style="display:flex;flex-wrap:wrap;gap:48px">
+  <h2 class="h2" style="flex:1 1 280px">Before you <i>choose</i></h2>
+  <div style="flex:2 1 480px;border-top:1px solid var(--line2)" id="faq"></div>
 </section>
 
-<!-- Newsletter -->
-<section class="zw" style="padding-bottom: 96px">
-<div style="border-radius: 28px; background: #FBF9F5; border: 1px solid #E4DCCE; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">New sculptures, first.</h2>
-<p style="margin: 0; font-size: 16px; color: #4A453E">One calm email when a new drop is ready. Nothing else.</p>
-</div>
-<form style="flex: 1 1 380px; display: flex; gap: 10px; flex-wrap: wrap">
-<label for="zn-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
-<input id="zn-email" type="email" placeholder="Your email" style="flex: 1 1 220px; min-height: 52px; border-radius: 999px; border: 1px solid #D2C7B5; background: #F5F1EA; padding: 0 22px; font: 15px Inter, sans-serif; color: #17171B">
-<button type="button" class="zbtn" style="border: 0; background: #17171B; color: #F5F1EA; min-height: 52px; cursor: pointer">Subscribe</button>
-</form>
-</div>
+<!-- Instagram -->
+<section class="zw" style="padding-bottom:96px">
+  <div class="panel" style="border-radius:28px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:10px">
+      <h2 class="h2" style="font-size:clamp(32px,4vw,48px);line-height:1.05">Watch them being made.</h2>
+      <p style="margin:0;font-size:16px;color:var(--body)">Prints in progress, new drops first, and the occasional failed print. Follow along on Instagram.</p>
+    </div>
+    <a id="ig" class="zbtn dark" target="_blank" rel="noopener">Follow @zunar</a>
+  </div>
 </section>
+</main>
 
-<!-- Footer -->
-<footer style="background: #17171B; color: #D9D2C5">
-<div class="zw" style="padding-top: 72px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
-<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 12px"><svg width="36" height="36" aria-hidden="true"><use href="#zh-facet-light"></use></svg><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.2em; color: #F5F1EA">ZUNAR</span></div>
-<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.6">3D printed sculptures, hand‑finished in India.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; min-width: 150px"><div style="font-size: 12px; letter-spacing: 0.14em; color: #A39B8E">SHOP</div><a href="#shop" style="color: #D9D2C5">All sculptures</a><a href="#divine" style="color: #D9D2C5">Divine</a><a href="#collections" style="color: #D9D2C5">Modern</a><a href="#gifts" style="color: #D9D2C5">Gifting</a></div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; min-width: 150px"><div style="font-size: 12px; letter-spacing: 0.14em; color: #A39B8E">HELP</div><a href="#top" style="color: #D9D2C5">Shipping</a><a href="#top" style="color: #D9D2C5">Returns</a><a href="#top" style="color: #D9D2C5">Care guide</a><a href="#top" style="color: #D9D2C5">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; min-width: 150px"><div style="font-size: 12px; letter-spacing: 0.14em; color: #A39B8E">FOLLOW</div><a href="#top" style="color: #D9D2C5">Instagram @[HANDLE]</a><a href="#top" style="color: #D9D2C5">WhatsApp</a></div>
-</div>
-<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid #3A3A42; padding-top: 24px; font-size: 13px; color: #A39B8E"><span>© 2026 Zunar · zunar.in</span><span>Privacy · Terms</span></div>
-</div>
-</footer>
+<div id="z-footer"></div>
 
-</div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, card, esc } = Zunar, P = ZUNAR_PRODUCTS, COL = ZUNAR_COLLECTIONS, C = ZUNAR_CONFIG;
 
+  document.querySelectorAll("[data-art]").forEach((el) => {
+    const [id, fin, bg] = el.dataset.art.split(":");
+    const p = Zunar.byId(id);
+    el.innerHTML = p && p.images && p.images.length ? Zunar.media(p) : ZunarArt.svg(id, fin, bg ? { bgColor: bg } : {});
+  });
 
+  const rep = { divine: ["vighnaharta-ganesha", "bone"], modern: ["gaanth-knot", "terracotta"], busts: ["muse-head", "stone"] };
+  $("#cols").innerHTML = Object.entries(COL).map(([k, c]) => {
+    const n = P.filter((p) => p.collection === k).length;
+    return `<a href="/shop?c=${k}" class="colcard" style="display:flex;flex-direction:column;gap:14px">
+      <div class="pmedia" data-k="${k}">${Zunar.media(Zunar.byId(rep[k][0]), rep[k][1])}</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-family:var(--serif);font-size:30px">${esc(c.name)}</span><span class="muted" style="font-size:14px">${n} sculptures</span></div></a>`;
+  }).join("");
+
+  let cur = "all";
+  const tabs = [["all", "All"], ...Object.entries(COL).map(([k, c]) => [k, c.name])];
+  function draw() {
+    $("#filters").innerHTML = tabs.map(([k, t]) => `<button class="chip${cur === k ? " on" : ""}" data-k="${k}">${esc(t)}</button>`).join("");
+    const list = (cur === "all" ? P : P.filter((p) => p.collection === cur)).slice(0, 8);
+    $("#grid").innerHTML = list.map(card).join("");
+  }
+  $("#filters").onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; draw(); } };
+  draw();
+  $("#nall").textContent = P.length;
+
+  const faq = [
+    ["What are the sculptures made of?", "They are printed in PLA, a plant‑based material made from corn starch, then sanded, primed and painted by hand."],
+    ["How long does delivery take?", `Every piece is made to order. We print and finish it in ${C.makeDays} days, and it reaches most cities ${C.deliveryDays} days after dispatch.`],
+    ["Can I choose a colour or size?", "Yes. Every sculpture comes in a few finishes and two sizes — pick them on the product page."],
+    ["How do I pay?", "Place your order through the checkout. We confirm it on WhatsApp and send a UPI or payment link. Printing starts once the payment is in."],
+    ["Do you make custom sculptures?", "We take a few custom and corporate orders each month. Write to us with your idea and we will send a quote."],
+  ];
+  $("#faq").innerHTML = faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  const ig = $("#ig"); ig.href = "https://instagram.com/" + encodeURIComponent(C.instagram); ig.textContent = "Follow @" + C.instagram;
+});
+</script>
 </body>
 </html>

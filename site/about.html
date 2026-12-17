@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our story — Zunar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zunar makes 3D printed sculptures, digitally sculpted and hand-finished in India.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+<div id="z-header"></div>
+<main>
+<section class="zw" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-bottom:72px">
+  <div style="flex:1 1 480px"><div style="padding-top:56px;padding-bottom:24px;display:flex;flex-direction:column;gap:14px;max-width:760px">
+    <div class="eyebrow">Our story</div><h1 class="h1" style="font-size:clamp(44px,6vw,76px)">Small sculptures,<br><i>made slowly.</i></h1><p class="lead">Zunar started with a simple wish: sculptures for Indian homes that feel modern without losing their stories. We design every piece ourselves, print it in fine layers and finish it by hand — one order at a time.</p></div></div>
+  <div class="pmedia" style="flex:1 1 380px;aspect-ratio:1/1;border-radius:24px" id="art1"></div>
+</section>
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="zw section">
+    <div class="eyebrow" style="margin-bottom:12px">How we work</div>
+    <h2 class="h2" style="margin-bottom:40px">Three steps, no shortcuts</h2>
+    <div class="zg3">
+      <div class="panel"><div style="font-family:var(--serif);font-size:44px;color:var(--kiln)">01</div><h3 style="margin:10px 0 8px;font-size:19px">Sculpted digitally</h3><p class="muted" style="margin:0;line-height:1.6">Each form starts as a sketch and is modelled on screen, facet by facet, until it reads well from every side and in every light.</p></div>
+      <div class="panel"><div style="font-family:var(--serif);font-size:44px;color:var(--kiln)">02</div><h3 style="margin:10px 0 8px;font-size:19px">Printed in layers</h3><p class="muted" style="margin:0;line-height:1.6">Our printers build each sculpture from hundreds of fine layers. A small piece takes 6 to 20 hours; nothing is mass‑moulded.</p></div>
+      <div class="panel"><div style="font-family:var(--serif);font-size:44px;color:var(--kiln)">03</div><h3 style="margin:10px 0 8px;font-size:19px">Finished by hand</h3><p class="muted" style="margin:0;line-height:1.6">Supports are removed, then the piece is sanded, primed and painted by hand, checked, and packed with a note card.</p></div>
+    </div>
+  </div>
+</section>
+<section class="zw section" style="display:flex;flex-wrap:wrap;gap:48px">
+  <h2 class="h2" style="flex:1 1 280px">What it's <i>made of</i></h2>
+  <div class="prose" style="flex:2 1 480px">
+    <p>We print in <b>PLA</b>, a plant‑based material made from corn starch. It is light, strong and takes paint beautifully. Our finishes — bone white, matte graphite, terracotta, stone grey and antique gold — are hand‑applied, so no two pieces are exactly alike.</p>
+    <p>Because every sculpture is made to order, we don't hold unsold stock. It takes a little longer — about <span class="c-make"></span> days to make — but nothing is wasted, and your piece is made for you.</p>
+    <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="zbtn dark" href="/shop">Shop sculptures</a><a class="zbtn ghost c-ig" target="_blank" rel="noopener"></a></p>
+  </div>
+</section>
+</main>
+<div id="z-footer"></div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const C = ZUNAR_CONFIG, money = Zunar.money;
+  const set = (sel, v) => document.querySelectorAll(sel).forEach((e) => (e.textContent = v));
+  set(".c-make", C.makeDays); set(".c-deliv", C.deliveryDays);
+  set(".c-free", money(C.freeShippingAbove)); set(".c-fee", money(C.shippingFee));
+  set(".c-ig", "@" + C.instagram); set(".c-email", C.email);
+  document.querySelectorAll("a.c-ig").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
+  document.querySelectorAll("a.c-email").forEach((a) => (a.href = "mailto:" + C.email));
+  document.getElementById("art1").innerHTML = ZunarArt.svg("seedhi-spiral", "terracotta");
+});
+</script>
+</body>
+</html>

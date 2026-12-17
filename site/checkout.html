@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout — Zunar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+<style>
+.co{display:flex;flex-wrap:wrap-reverse;gap:48px;padding-top:48px;padding-bottom:96px;align-items:flex-start}
+.co form{flex:1 1 460px;display:flex;flex-direction:column;gap:18px}
+.co aside{flex:1 1 360px;position:sticky;top:96px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.sum{display:flex;justify-content:space-between;font-size:15px}
+@media (max-width:900px){.co aside{position:static}}
+</style>
+</head>
+<body>
+<div id="z-header"></div>
+<main class="zw" id="main">
+  <div class="co">
+    <form id="f" novalidate>
+      <h1 class="h2">Checkout</h1>
+      <p class="muted" style="margin:0;font-size:15px;line-height:1.6">Fill in your delivery details. Your order is sent to us on WhatsApp; we confirm it and send you a UPI / payment link. Printing starts once payment is in.</p>
+      <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required></div>
+      <div class="row2">
+        <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digits" required></div>
+        <div class="field"><label for="email">Email <span class="muted">(optional)</span></label><input id="email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="field"><label for="addr">Address</label><textarea id="addr" autocomplete="street-address" placeholder="House / flat, street, area, landmark" required></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="city">City</label><input id="city" autocomplete="address-level2" required></div>
+        <div class="field"><label for="state">State</label><input id="state" autocomplete="address-level1" required></div>
+        <div class="field"><label for="pin">PIN code</label><input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></div>
+      </div>
+      <div class="field"><label for="note">Gift note or instructions <span class="muted">(optional)</span></label><textarea id="note" placeholder="We'll write it on the note card"></textarea></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="zbtn dark block" id="go" type="submit" style="min-height:56px;font-size:16px">Place order</button>
+      <p class="muted" style="margin:0;font-size:13px">By placing the order you agree to our <a class="link-u" href="/legal#terms">terms</a>. We use your details only to deliver this order.</p>
+    </form>
+    <aside class="panel">
+      <div style="font-family:var(--serif);font-size:28px;margin-bottom:8px">Order summary</div>
+      <div id="lines"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line);margin-top:8px" id="totals"></div>
+    </aside>
+  </div>
+</main>
+<div id="z-footer"></div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, esc, money, media, cart } = Zunar, C = ZUNAR_CONFIG;
+
+  function summary() {
+    const lines = cart.lines(), t = cart.totals();
+    if (!lines.length) {
+      $("#main").innerHTML = `<div style="padding:96px 0;display:flex;flex-direction:column;gap:20px;align-items:flex-start"><h1 class="h2">Your cart is empty.</h1><a class="zbtn dark" href="/shop">Shop sculptures</a></div>`;
+      return false;
+    }
+    $("#lines").innerHTML = lines.map((l) => `<div class="ci" style="grid-template-columns:64px 1fr auto"><div class="pmedia">${media(l.p, l.finish)}</div>
+      <div><div style="font-weight:500">${esc(l.p.name)}</div><div class="muted" style="font-size:13px">${esc(l.sizeLabel)} · ${esc(l.finishName)} · Qty ${l.qty}</div></div><div>${money(l.total)}</div></div>`).join("");
+    $("#totals").innerHTML = `<div class="sum"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+      <div class="sum"><span>Shipping</span><span>${t.ship ? money(t.ship) : "Free"}</span></div>
+      <div class="sum" style="font-size:19px;font-weight:600;padding-top:8px"><span>Total</span><span>${money(t.total)}</span></div>`;
+    return true;
+  }
+  if (!summary()) return;
+  if (!C.whatsapp) $("#f p.muted").textContent = `Fill in your delivery details. After you place the order, send it to us on Instagram (@${C.instagram}); we confirm it and send you a UPI / payment link. Printing starts once payment is in.`;
+  window.addEventListener("storage", summary);
+
+  $("#f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = (id) => $("#" + id).value.trim();
+    const phone = v("phone").replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+    let msg = "";
+    if (!v("name")) msg = "Please enter your name.";
+    else if (!/^[6-9]\d{9}$/.test(phone)) msg = "Please enter a valid 10‑digit mobile number.";
+    else if (v("addr").length < 8) msg = "Please enter your full address.";
+    else if (!v("city") || !v("state")) msg = "Please enter your city and state.";
+    else if (!/^[1-9]\d{5}$/.test(v("pin"))) msg = "Please enter a valid 6‑digit PIN code.";
+    $("#err").textContent = msg;
+    if (msg) return;
+
+    const lines = cart.lines(), t = cart.totals();
+    const d = new Date();
+    const oid = "ZN-" + d.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const text = [
+      `Hello Zunar! New order ${oid}`, "",
+      ...lines.map((l, i) => `${i + 1}. ${l.p.name} — ${l.sizeLabel}, ${l.finishName} × ${l.qty} = ${money(l.total)}`), "",
+      `Subtotal: ${money(t.sub)}`, `Shipping: ${t.ship ? money(t.ship) : "Free"}`, `Total: ${money(t.total)}`, "",
+      `Name: ${v("name")}`, `Phone: ${phone}`, v("email") ? `Email: ${v("email")}` : null,
+      `Address: ${v("addr")}, ${v("city")}, ${v("state")} – ${v("pin")}`,
+      v("note") ? `Note: ${v("note")}` : null,
+    ].filter((x) => x !== null).join("\n");
+
+    const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}` : null;
+    if (wa) window.open(wa, "_blank", "noopener");
+    cart.set([]);
+    const ig = "https://ig.me/m/" + encodeURIComponent(C.instagram);
+    $("#main").innerHTML = `<div style="padding:72px 0 96px;max-width:680px;display:flex;flex-direction:column;gap:20px">
+      <div class="eyebrow">Order ${esc(oid)}</div>
+      <h1 class="h2">Thank you, ${esc(v("name").split(" ")[0])}.</h1>
+      ${wa
+        ? `<p class="lead">WhatsApp should have opened with your order. Press <b>send</b> there and we'll reply with the payment link. If it didn't open, use the button below.</p>
+           <a class="zbtn dark" style="align-self:flex-start" href="${wa}" target="_blank" rel="noopener">Send order on WhatsApp</a>`
+        : `<p class="lead">Copy your order below and send it to us on Instagram (@${esc(C.instagram)}). We'll reply with the payment link.</p>
+           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="zbtn dark" id="copy">Copy order</button><a class="zbtn ghost" href="${ig}" target="_blank" rel="noopener">Open Instagram DM</a></div>`}
+      <pre class="panel" style="white-space:pre-wrap;font:14px/1.6 var(--sans);margin:0">${esc(text)}</pre>
+      <a class="link-u" href="/shop" style="align-self:flex-start">Continue shopping</a></div>`;
+    const cp = $("#copy");
+    if (cp) cp.onclick = () => navigator.clipboard.writeText(text).then(() => Zunar.toast("Order copied"));
+    scrollTo(0, 0);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help — Zunar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shipping, returns, care and common questions for Zunar sculptures.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+<div id="z-header"></div>
+<main class="zw" style="padding-bottom:96px">
+<div style="padding-top:56px;padding-bottom:24px;display:flex;flex-direction:column;gap:14px;max-width:760px">
+    <div class="eyebrow">Help</div><h1 class="h1" style="font-size:clamp(44px,6vw,76px)">Shipping, returns <i>&amp; care</i></h1><p class="lead">Everything you need to know before and after you order. Can't find your answer? <a class='link-u' href='/contact'>Write to us</a>.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px"><a class="chip" href="#shipping">Shipping</a><a class="chip" href="#returns">Returns</a><a class="chip" href="#care">Care</a><a class="chip" href="#faq">FAQ</a></div>
+<div class="prose">
+  <h2 id="shipping">Shipping</h2>
+  <p>Every sculpture is made to order. We print, finish and pack it in <b><span class="c-make"></span> days</b>, then ship across India with a tracked courier. Most cities receive it <b><span class="c-deliv"></span> days</b> after dispatch.</p>
+  <ul><li>Free shipping on orders of <span class="c-free"></span> or more.</li><li>Below that, shipping is a flat <span class="c-fee"></span>.</li><li>You get a tracking link on WhatsApp as soon as your order ships.</li><li>We currently ship only within India.</li></ul>
+  <h2 id="returns">Returns &amp; damage</h2>
+  <p>Because every piece is made for you, we can't accept returns for a change of mind. But we stand behind every sculpture:</p>
+  <ul><li><b>Damaged in transit?</b> Send a photo and the unboxing video within 48 hours of delivery and we'll reprint it free.</li><li><b>Wrong item or finish?</b> We'll replace it at no cost.</li><li>Orders can be cancelled for a full refund until printing starts — usually within 24 hours of payment.</li></ul>
+  <h2 id="care">Care guide</h2>
+  <ul><li>Dust with a soft, dry brush or microfibre cloth. Don't use water or cleaning sprays on painted finishes.</li><li>PLA softens above 55°C — keep pieces away from direct sun through glass, car dashboards, heaters and diyas placed too close.</li><li>Indoor use only.</li><li>Small chips in paint can be touched up — message us and we'll send matching paint.</li></ul>
+  <h2 id="faq">Common questions</h2>
+</div>
+<div style="max-width:720px;border-top:1px solid var(--line2)" id="faq-list"></div>
+</main>
+<div id="z-footer"></div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const C = ZUNAR_CONFIG, money = Zunar.money;
+  const set = (sel, v) => document.querySelectorAll(sel).forEach((e) => (e.textContent = v));
+  set(".c-make", C.makeDays); set(".c-deliv", C.deliveryDays);
+  set(".c-free", money(C.freeShippingAbove)); set(".c-fee", money(C.shippingFee));
+  set(".c-ig", "@" + C.instagram); set(".c-email", C.email);
+  document.querySelectorAll("a.c-ig").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
+  document.querySelectorAll("a.c-email").forEach((a) => (a.href = "mailto:" + C.email));
+  const faq = [
+    ["How do I pay?", "After you place the order, we confirm it on WhatsApp and send a UPI or payment link. Printing starts once payment is received."],
+    ["Do you offer cash on delivery?", "Not yet. Since every piece is made to order, we take payment before printing."],
+    ["Can I choose a colour or size?", "Yes — every sculpture has a few finishes and two sizes on its product page. For a colour we don't list, ask us."],
+    ["Do you make custom sculptures or bulk orders?", "Yes, a few each month — custom designs, logos as sculptures, and corporate or wedding gifts. Tell us about it on the contact page."],
+    ["Why do the pictures look like illustrations?", "We are photographing the first pieces now. The illustrations show each design and finish; real photos are added as each piece is shot."],
+  ];
+  document.getElementById("faq-list").innerHTML = faq.map(([q, a]) => `<details class="faq"><summary>${Zunar.esc(q)}</summary><p>${Zunar.esc(a)}</p></details>`).join("");
+});
+</script>
+</body>
+</html>

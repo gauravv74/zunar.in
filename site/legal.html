@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy & Terms — Zunar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zunar privacy policy and terms of sale.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+<div id="z-header"></div>
+<main class="zw" style="padding-bottom:96px">
+<div style="padding-top:56px;padding-bottom:24px;display:flex;flex-direction:column;gap:14px;max-width:760px">
+    <div class="eyebrow">Legal</div><h1 class="h1" style="font-size:clamp(44px,6vw,76px)">Privacy <i>&amp; terms</i></h1><p class="lead">Plain‑language policies for shopping with Zunar.</p></div>
+<div class="prose">
+  <h2 id="privacy">Privacy policy</h2>
+  <p>When you order, we collect your name, phone number, delivery address and (optionally) email. We use them only to make, ship and support your order, and to reply when you contact us.</p>
+  <ul><li>We share your address and phone only with the courier delivering your order.</li><li>We do not sell or rent your details to anyone.</li><li>Your cart is saved only in your own browser. This site sets no advertising or tracking cookies.</li><li>To see or delete the details we hold about you, write to <a class="link-u c-email"></a>.</li></ul>
+  <h2 id="terms">Terms of sale</h2>
+  <ul><li>All prices are in Indian rupees and include applicable taxes. Shipping is shown at checkout.</li><li>An order is confirmed once we receive payment. Every piece is made to order in about <span class="c-make"></span> days.</li><li>Sculptures are printed and painted by hand, so small variations in colour, texture and visible layer lines are part of the piece, not defects.</li><li>Illustrations on the site show the design and finish; the final piece may differ slightly.</li><li>Returns, damage and cancellations follow our <a class="link-u" href="/help#returns">returns policy</a>.</li><li>All Zunar designs, illustrations and text are our own and may not be copied or reproduced without permission.</li></ul>
+  <p class="muted" style="font-size:14px">Last updated: December 2026.</p>
+</div>
+</main>
+<div id="z-footer"></div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const C = ZUNAR_CONFIG, money = Zunar.money;
+  const set = (sel, v) => document.querySelectorAll(sel).forEach((e) => (e.textContent = v));
+  set(".c-make", C.makeDays); set(".c-deliv", C.deliveryDays);
+  set(".c-free", money(C.freeShippingAbove)); set(".c-fee", money(C.shippingFee));
+  set(".c-ig", "@" + C.instagram); set(".c-email", C.email);
+  document.querySelectorAll("a.c-ig").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
+  document.querySelectorAll("a.c-email").forEach((a) => (a.href = "mailto:" + C.email));
+
+});
+</script>
+</body>
+</html>

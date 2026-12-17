@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sculpture — Zunar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 3D printed sculpture by Zunar, hand-finished in India.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+<style>
+.pd{display:flex;flex-wrap:wrap;gap:56px;padding-top:28px;padding-bottom:96px;align-items:flex-start}
+.pd-media{flex:1 1 520px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px}
+.pd-media .pmedia{border-radius:24px;aspect-ratio:1/1}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumbs button{width:72px;height:72px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--sand)}
+.thumbs button.on{border-color:var(--ink)}
+.thumbs svg,.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-info{flex:1 1 400px;display:flex;flex-direction:column;gap:26px}
+.opt-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:14px}
+.swatch i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.swatch.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:15px}
+.specs dt{color:var(--muted)}.specs dd{margin:0}
+@media (max-width:900px){.pd-media{position:static}}
+</style>
+</head>
+<body>
+<div id="z-header"></div>
+<main class="zw">
+  <nav class="crumbs" id="crumbs"></nav>
+  <div class="pd" id="pd"></div>
+  <section style="padding-bottom:96px">
+    <div class="sec-head"><h2 class="h2" style="font-size:clamp(32px,4vw,48px)">You may also like</h2><a href="/shop" class="link-u">View all →</a></div>
+    <div class="zg4" id="more"></div>
+  </section>
+</main>
+<div id="z-footer"></div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, esc, money, media, card, cart } = Zunar, FIN = ZUNAR_FINISHES, COL = ZUNAR_COLLECTIONS, C = ZUNAR_CONFIG;
+  const id = new URL(location.href).searchParams.get("id");
+  const p = Zunar.byId(id);
+  if (!p) {
+    $("#pd").innerHTML = `<div style="padding:80px 0;display:flex;flex-direction:column;gap:20px"><h1 class="h2">We couldn't find that sculpture.</h1><a class="zbtn dark" href="/shop" style="align-self:flex-start">Back to the shop</a></div>`;
+    return;
+  }
+  document.title = p.name + " — Zunar";
+  document.querySelector('meta[name="description"]').content = p.short;
+  $("#crumbs").innerHTML = `<a href="/">Home</a><span>/</span><a href="/shop?c=${p.collection}">${esc(COL[p.collection].name)}</a><span>/</span><span>${esc(p.name)}</span>`;
+
+  let size = 0, finish = p.finishes[0], qty = 1, img = 0;
+  const photos = p.images && p.images.length ? p.images : null;
+
+  function render() {
+    const unit = p.price + p.sizes[size][1];
+    const thumbs = photos
+      ? photos.map((src, i) => `<button class="${i === img ? "on" : ""}" data-img="${i}" aria-label="Photo ${i + 1}"><img src="${esc(src)}" alt=""></button>`).join("")
+      : p.finishes.map((f) => `<button class="${f === finish ? "on" : ""}" data-fin="${f}" aria-label="${esc(FIN[f].name)}">${ZunarArt.svg(p.id, f)}</button>`).join("");
+    $("#pd").innerHTML = `
+      <div class="pd-media">
+        <div class="pmedia">${photos ? media(p, finish, img) : ZunarArt.svg(p.id, finish)}${p.badge ? `<span class="ptag">${esc(p.badge)}</span>` : ""}</div>
+        <div class="thumbs">${thumbs}</div>
+        ${photos ? "" : `<p class="muted" style="font-size:13px;margin:0">Illustration of the design. Every piece is printed and painted by hand, so small variations are normal.</p>`}
+      </div>
+      <div class="pd-info">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="pcat">${esc(COL[p.collection].name)}</div>
+          <h1 class="h1" style="font-size:clamp(40px,5vw,64px)">${esc(p.name)}</h1>
+          <div style="font-size:22px">${money(unit)}</div>
+          <p class="lead" style="font-size:17px">${esc(p.short)}</p>
+        </div>
+        <div><div class="opt-label">Finish — <span style="font-weight:400;text-transform:none;letter-spacing:0">${esc(FIN[finish].name)}</span></div>
+          <div class="opts">${p.finishes.map((f) => `<button class="swatch${f === finish ? " on" : ""}" data-fin="${f}"><i style="background:${FIN[f].base}"></i>${esc(FIN[f].name)}</button>`).join("")}</div></div>
+        <div><div class="opt-label">Size</div>
+          <div class="opts">${p.sizes.map((s, i) => `<button class="chip${i === size ? " on" : ""}" data-size="${i}">${esc(s[0])}${s[1] ? ` · +${money(s[1])}` : ""}</button>`).join("")}</div></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <div class="qty" style="margin:0;min-height:48px"><button data-qd="-1" aria-label="Decrease" style="height:46px;width:40px">−</button><span>${qty}</span><button data-qd="1" aria-label="Increase" style="height:46px;width:40px">+</button></div>
+          <button class="zbtn dark" id="add" style="flex:1 1 200px">Add to cart · ${money(unit * qty)}</button>
+        </div>
+        <button class="zbtn ghost block" id="buy">Buy now</button>
+        <div class="panel" style="padding:20px;display:flex;flex-direction:column;gap:8px;font-size:14px">
+          <div>🛠 Made to order — printed and finished in ${esc(C.makeDays)} days</div>
+          <div>🚚 Delivered ${esc(C.deliveryDays)} days after dispatch · free above ${money(C.freeShippingAbove)}</div>
+          <div>🎁 Ships boxed with a note card — ready to gift</div>
+        </div>
+        <div style="border-top:1px solid var(--line2)">
+          <details class="faq" open><summary>About this sculpture</summary><p>${esc(p.description)}</p></details>
+          <details class="faq"><summary>Details</summary>
+            <dl class="specs" style="margin:14px 0 0"><dt>Material</dt><dd>PLA (plant‑based), hand‑painted</dd><dt>Sizes</dt><dd>${p.sizes.map((s) => esc(s[0])).join(", ")}</dd><dt>Weight</dt><dd>${esc(p.weight)}</dd><dt>Print time</dt><dd>About ${p.printHours} hours (small)</dd></dl></details>
+          <details class="faq"><summary>Care</summary><p>Dust with a soft dry brush or cloth. Keep away from direct sun through glass, car dashboards and heaters — PLA softens above 55°C. Not for outdoor use.</p></details>
+          <details class="faq"><summary>Shipping &amp; returns</summary><p>Every piece is made for you, so we can't take returns for a change of mind. If it arrives damaged, send us a photo within 48 hours of delivery and we will reprint it free. <a class="link-u" href="/help#returns">Read more</a></p></details>
+        </div>
+      </div>`;
+  }
+
+  $("#pd").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.fin) finish = b.dataset.fin;
+    if (b.dataset.size) size = +b.dataset.size;
+    if (b.dataset.img) img = +b.dataset.img;
+    if (b.dataset.qd) qty = Math.max(1, Math.min(10, qty + +b.dataset.qd));
+    if (b.id === "add") { cart.add(p.id, size, finish, qty); Zunar.toast(`Added ${p.name} to your cart`); Zunar.openCart(true); return; }
+    if (b.id === "buy") { cart.add(p.id, size, finish, qty); location.href = "/checkout"; return; }
+    render();
+  });
+  render();
+
+  const more = ZUNAR_PRODUCTS.filter((x) => x.id !== p.id && x.collection === p.collection)
+    .concat(ZUNAR_PRODUCTS.filter((x) => x.collection !== p.collection)).slice(0, 4);
+  $("#more").innerHTML = more.map(card).join("");
+});
+</script>
+</body>
+</html>

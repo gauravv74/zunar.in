@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop sculptures — Zunar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="All Zunar sculptures — Divine, Modern, Busts & Faces. 3D printed and hand-finished in India.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+<div id="z-header"></div>
+<main class="zw" style="padding-bottom:96px">
+  <div style="padding-top:56px;padding-bottom:40px;display:flex;flex-direction:column;gap:14px;max-width:720px">
+    <div class="eyebrow" id="eb">Shop</div>
+    <h1 class="h1" style="font-size:clamp(44px,6vw,76px)" id="ttl">All sculptures</h1>
+    <p class="lead" id="blurb">Every piece is printed to order and finished by hand. Choose your size and finish on the product page.</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:36px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap" id="filters"></div>
+    <label style="display:flex;align-items:center;gap:10px;font-size:14px">Sort
+      <select id="sort" style="min-height:42px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);padding:0 14px;font:14px var(--sans)">
+        <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option>
+      </select></label>
+  </div>
+  <p class="muted" id="count" style="margin:-16px 0 24px;font-size:14px"></p>
+  <div class="zg4" id="grid"></div>
+</main>
+<div id="z-footer"></div>
+<script src="/assets/data.js?v=3"></script>
+<script src="/assets/art.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, esc, card } = Zunar, P = ZUNAR_PRODUCTS, COL = ZUNAR_COLLECTIONS;
+  const url = new URL(location.href);
+  let cur = COL[url.searchParams.get("c")] ? url.searchParams.get("c") : "all";
+  const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+  const tabs = [["all", "All"], ...Object.entries(COL).map(([k, c]) => [k, c.name])];
+
+  function draw() {
+    $("#filters").innerHTML = tabs.map(([k, t]) => `<button class="chip${cur === k ? " on" : ""}" data-k="${k}">${esc(t)}</button>`).join("");
+    if (q) { $("#eb").textContent = "Search"; $("#ttl").textContent = `“${url.searchParams.get("q")}”`; }
+    else if (cur !== "all") { $("#eb").textContent = "Collection"; $("#ttl").textContent = COL[cur].name; $("#blurb").textContent = COL[cur].blurb; document.title = COL[cur].name + " — Zunar"; }
+    else { $("#eb").textContent = "Shop"; $("#ttl").textContent = "All sculptures"; $("#blurb").textContent = "Every piece is printed to order and finished by hand. Choose your size and finish on the product page."; document.title = "Shop sculptures — Zunar"; }
+    let list = P.filter((p) => cur === "all" || p.collection === cur);
+    if (q) list = list.filter((p) => (p.name + " " + p.short + " " + p.description).toLowerCase().includes(q));
+    const s = $("#sort").value;
+    if (s === "low") list = [...list].sort((a, b) => a.price - b.price);
+    if (s === "high") list = [...list].sort((a, b) => b.price - a.price);
+    if (s === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    $("#count").textContent = list.length + (list.length === 1 ? " sculpture" : " sculptures");
+    $("#grid").innerHTML = list.map(card).join("") || `<p class="muted">Nothing here yet. <a class="link-u" href="/shop">See all sculptures</a></p>`;
+  }
+  $("#filters").onclick = (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    cur = b.dataset.k;
+    history.replaceState(null, "", cur === "all" ? "/shop" : "/shop?c=" + cur);
+    draw();
+  };
+  $("#sort").onchange = draw;
+  draw();
+});
+</script>
+</body>
+</html>
