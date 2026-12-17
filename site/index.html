@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const faq = [
     ["How do I pay?", "At checkout, through Razorpay — UPI, cards, netbanking or wallets. Your sculpture goes into making as soon as the payment is confirmed."],
     ["How long does delivery take?", `Every piece is made to order. We make it in ${C.makeDays} days, and it reaches most cities ${C.deliveryDays} days after dispatch.`],
-    ["What if it arrives damaged?", "Send us the unboxing video within 48 hours of delivery and we will remake it free."],
+    ["What if it arrives damaged?", "Send us the unboxing video within 12 hours of delivery and we will remake it free."],
     ["Do you make custom sculptures?", "Yes — custom deities, return gifts and corporate gifts. Write to us with your idea and we'll send a quote."],
   ];
   $("#faq").innerHTML = faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
