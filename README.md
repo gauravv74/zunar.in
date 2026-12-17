@@ -69,6 +69,7 @@ Checkout sends the cart to `server/api.js` (Node, no dependencies), which prices
 - **See orders:** `https://zunar.in/api/orders?token=<ADMIN_TOKEN>` (paid orders, with customer address). Payments also show in the Razorpay dashboard, with the order number, items and address in the payment notes.
 - **Keys:** `/etc/zunar/api.env` on the server (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `ADMIN_TOKEN`). Never commit them. After changing: `sudo systemctl restart zunar-api`.
 - Orders are also saved on the server in `/var/lib/zunar/orders.jsonl`.
+- **Order emails:** sent from the owner's Gmail through `smtp.gmail.com` with a Google *App Password* (`SMTP_PASS` in `/etc/zunar/api.env`). The owner gets every paid order at `NOTIFY_EMAIL`; the buyer gets an "order placed" confirmation. If the App Password is revoked, emails stop until a new one is set.
 - API log: `journalctl -u zunar-api -n 50`. Pushes that change `server/` restart it automatically.
 
 ## Server

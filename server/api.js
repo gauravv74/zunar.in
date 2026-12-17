@@ -134,14 +134,14 @@ async function notify(o) {
     jobs.push(sendMail({
       to: c.email,
       subject: `Your Zunar order ${o.ref} is placed 🙏`,
-      text: `Hi ${c.name},\n\nThank you! Your order ${o.ref} is placed and paid (${rupees(o.amount)}).\n\n${itemsText}\n\nShipping to: ${addr}\n\nEvery piece is made to order: we make it in about ${config.makeDays} days, and it reaches you ${config.deliveryDays} days after dispatch. We'll message you the tracking link when it ships.\n\nQuestions? ${contact}. Please don't reply to this email.\n\n— Zunar · ${SITE}`,
+      text: `Hi ${c.name},\n\nThank you! Your order ${o.ref} is placed and paid (${rupees(o.amount)}).\n\n${itemsText}\n\nShipping to: ${addr}\n\nEvery piece is made to order: we make it in about ${config.makeDays} days, and it reaches you ${config.deliveryDays} days after dispatch. We'll message you the tracking link when it ships.\n\nQuestions? Just reply to this email, or ${contact}.\n\n— Zunar · ${SITE}`,
       html: shell(`<h2 style="margin:0 0 6px;font:400 28px Georgia,serif">Thank you, ${h((c.name || "").split(" ")[0])}. Your order is placed.</h2>
         <p style="margin:0 0 18px;color:#5E574D">Order <b>${h(o.ref)}</b> · paid ${rupees(o.amount)}</p>${itemsTable(o)}
         <h3 style="margin:22px 0 8px;font-size:15px">Shipping to</h3><p style="margin:0;line-height:1.6">${h(c.name)}<br>${h(addr)}</p>
         <h3 style="margin:22px 0 8px;font-size:15px">What happens next</h3>
         <p style="margin:0;line-height:1.6">Your sculpture is made to order — printed, refined and hand‑painted in about ${h(config.makeDays)} days. It reaches you ${h(config.deliveryDays)} days after dispatch, and we'll message you the tracking link when it ships.</p>
         <p style="margin:22px 0 0"><a href="${wa}" style="display:inline-block;background:#17171B;color:#F5F1EA;text-decoration:none;padding:12px 22px;border-radius:999px">${h(contact)}</a></p>
-        <p style="margin:18px 0 0;font-size:12px;color:#8A8276">Please don't reply to this email — reach us on WhatsApp or Instagram. · <a href="${SITE}" style="color:#8A8276">zunar.in</a></p>`),
+        <p style="margin:18px 0 0;font-size:12px;color:#8A8276">Questions? Just reply to this email. · <a href="${SITE}" style="color:#8A8276">zunar.in</a></p>`),
     }));
   }
   const r = await Promise.allSettled(jobs);
