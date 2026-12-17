@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <style>
 .co{display:flex;flex-wrap:wrap-reverse;gap:48px;padding-top:48px;padding-bottom:96px;align-items:flex-start}
 .co form{flex:1 1 460px;display:flex;flex-direction:column;gap:18px}
@@ -28,7 +28,7 @@
       <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required></div>
       <div class="row2">
         <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digits" required></div>
-        <div class="field"><label for="email">Email <span class="muted">(optional)</span></label><input id="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="email">Email <span class="muted">(order confirmation is sent here)</span></label><input id="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="field"><label for="addr">Address</label><textarea id="addr" autocomplete="street-address" placeholder="House / flat, street, area, landmark" required></textarea></div>
       <div class="row2">
@@ -49,9 +49,9 @@
   </div>
 </main>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=6"></script>
-<script src="/assets/art.js?v=6"></script>
-<script src="/assets/app.js?v=6"></script>
+<script src="/assets/data.js?v=7"></script>
+<script src="/assets/art.js?v=7"></script>
+<script src="/assets/app.js?v=7"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, esc, money, media, cart } = Zunar, C = ZUNAR_CONFIG;
@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#main").innerHTML = `<div style="padding:72px 0 96px;max-width:680px;display:flex;flex-direction:column;gap:20px">
       <div class="eyebrow">Order ${esc(ref)} · Paid ${money(amount / 100)}</div>
       <h1 class="h2">Thank you, ${esc(name.split(" ")[0])}. 🙏</h1>
-      <p class="lead">Your payment is confirmed and your sculpture goes into the making queue today. It is printed and finished in about ${esc(C.makeDays)} days, and we'll message you with tracking when it ships.</p>
+      <p class="lead">Your payment is confirmed and a confirmation is on its way to your email. Your sculpture goes into the making queue today. It is printed and finished in about ${esc(C.makeDays)} days, and we'll message you with tracking when it ships.</p>
       <p class="muted" style="margin:0">Keep your order number <b>${esc(ref)}</b> handy. Questions? ${C.whatsapp ? `WhatsApp us at <a class="link-u" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">${esc(C.phone)}</a> or DM` : "DM"} us on Instagram <a class="link-u" href="${ig}" target="_blank" rel="noopener">@${esc(C.instagram)}</a>.</p>
       <a class="zbtn dark" href="/shop" style="align-self:flex-start">Continue shopping</a></div>`;
     scrollTo(0, 0);
@@ -108,6 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let msg = "";
     if (!v("name")) msg = "Please enter your name.";
     else if (!/^[6-9]\d{9}$/.test(phone)) msg = "Please enter a valid 10‑digit mobile number.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) msg = "Please enter a valid email — we send your order confirmation there.";
     else if (v("addr").length < 8) msg = "Please enter your full address.";
     else if (!v("city") || !v("state")) msg = "Please enter your city and state.";
     else if (!/^[1-9]\d{5}$/.test(v("pin"))) msg = "Please enter a valid 6‑digit PIN code.";

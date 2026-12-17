@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const crypto = require("crypto");
+const { sendMail, mailConfigured } = require("./mail");
 
 const PORT = +process.env.PORT || 5080;
 const ORDERS_FILE = process.env.ORDERS_FILE || "/var/lib/zunar/orders.jsonl";
@@ -22,6 +23,8 @@ const DATA_JS = path.join(__dirname, "..", "site", "assets", "data.js");
 const KEY_ID = process.env.RAZORPAY_KEY_ID || "";
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || "";
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "";   // owner gets an email for every paid order
+const SITE = "https://zunar.in";
 
 // ---------- catalog (re-read when data.js changes, so a push updates prices) ----------
 let cache = { mtime: 0, data: null };
@@ -86,6 +89,84 @@ function limit(ip) {
   if (h.length > 20) throw new HttpError(429, "Too many attempts. Please wait a few minutes.");
 }
 
+
+// ---------- paid orders: record once, then email the owner and the buyer ----------
+function markPaid(rec, paymentId, via) {
+  const cur = loadOrders().find((o) => o.order_id === rec.order_id);
+  if (cur && cur.status === "paid") return;
+  saveOrder({ order_id: rec.order_id, status: "paid", payment_id: paymentId });
+  console.log(`[zunar-api] PAID ${rec.ref} ${rupees(rec.amount)} ${rec.customer && rec.customer.name} (via ${via})`);
+  notify({ ...rec, payment_id: paymentId }).catch((e) => console.error("[zunar-api] mail failed", e.message));
+}
+
+const h = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function itemsTable(o) {
+  const rows = (o.lines || []).map((l) => `<tr><td style="padding:10px 0;border-bottom:1px solid #E4DCCE">${l.qty} × <b>${h(l.name)}</b><br><span style="color:#5E574D;font-size:13px">${h(l.size)} · ${h(l.finish)}</span></td><td style="padding:10px 0;border-bottom:1px solid #E4DCCE;text-align:right">${rupees(l.total)}</td></tr>`).join("");
+  return `<table style="width:100%;border-collapse:collapse;font-size:15px">${rows}
+    <tr><td style="padding:8px 0;color:#5E574D">Shipping</td><td style="padding:8px 0;text-align:right;color:#5E574D">${o.shipping ? rupees(o.shipping) : "Free"}</td></tr>
+    <tr><td style="padding:8px 0;font-weight:600">Total paid</td><td style="padding:8px 0;text-align:right;font-weight:600">${rupees(o.amount)}</td></tr></table>`;
+}
+const shell = (inner) => `<div style="background:#F5F1EA;padding:28px 12px;font-family:Inter,Arial,sans-serif;color:#17171B"><div style="max-width:560px;margin:0 auto;background:#FBF9F5;border:1px solid #E4DCCE;border-radius:16px;padding:28px">
+  <div style="font:800 18px Arial,sans-serif;letter-spacing:.2em;margin-bottom:20px">ZUNAR</div>${inner}</div></div>`;
+
+async function notify(o) {
+  if (!mailConfigured()) return;
+  const { config } = catalog();
+  const c = o.customer || {};
+  const addr = `${c.addr}, ${c.city}, ${c.state} – ${c.pin}`;
+  const itemsText = (o.lines || []).map((l) => `${l.qty} x ${l.name} (${l.size}, ${l.finish}) — ${rupees(l.total)}`).join("\n");
+  const jobs = [];
+
+  if (NOTIFY_EMAIL) {
+    jobs.push(sendMail({
+      to: NOTIFY_EMAIL, replyTo: c.email || undefined,
+      subject: `🛒 New order ${o.ref} — ${rupees(o.amount)} — ${c.name}`,
+      text: `New paid order ${o.ref}\n\n${itemsText}\nTotal: ${rupees(o.amount)}\n\nCustomer: ${c.name}\nPhone: ${c.phone}\nEmail: ${c.email}\nAddress: ${addr}\n${c.note ? "Note: " + c.note + "\n" : ""}\nRazorpay payment: ${o.payment_id}\nAll orders: ${SITE}/api/orders?token=${ADMIN_TOKEN}`,
+      html: shell(`<h2 style="margin:0 0 6px;font:400 28px Georgia,serif">New order 🎉</h2><p style="margin:0 0 18px;color:#5E574D">${h(o.ref)} · paid ${rupees(o.amount)}</p>${itemsTable(o)}
+        <h3 style="margin:22px 0 8px;font-size:15px">Ship to</h3><p style="margin:0;line-height:1.6">${h(c.name)}<br>${h(addr)}<br><a href="tel:+91${h(c.phone)}" style="color:#C2410C">${h(c.phone)}</a> · <a href="https://wa.me/91${h(c.phone)}" style="color:#C2410C">WhatsApp</a><br>${h(c.email)}</p>
+        ${c.note ? `<p style="margin:14px 0 0;padding:12px;background:#F5F1EA;border-radius:10px"><b>Note:</b> ${h(c.note)}</p>` : ""}
+        <p style="margin:22px 0 0;font-size:13px;color:#5E574D">Razorpay payment ${h(o.payment_id)} · <a href="${SITE}/api/orders?token=${h(ADMIN_TOKEN)}" style="color:#C2410C">All orders</a></p>`),
+    }));
+  }
+  if (c.email) {
+    const wa = config.whatsapp ? `https://wa.me/${config.whatsapp}` : `https://instagram.com/${config.instagram}`;
+    const contact = config.whatsapp ? `WhatsApp us at ${config.phone}` : `DM us on Instagram @${config.instagram}`;
+    jobs.push(sendMail({
+      to: c.email,
+      subject: `Your Zunar order ${o.ref} is placed 🙏`,
+      text: `Hi ${c.name},\n\nThank you! Your order ${o.ref} is placed and paid (${rupees(o.amount)}).\n\n${itemsText}\n\nShipping to: ${addr}\n\nEvery piece is made to order: we make it in about ${config.makeDays} days, and it reaches you ${config.deliveryDays} days after dispatch. We'll message you the tracking link when it ships.\n\nQuestions? ${contact}. Please don't reply to this email.\n\n— Zunar · ${SITE}`,
+      html: shell(`<h2 style="margin:0 0 6px;font:400 28px Georgia,serif">Thank you, ${h((c.name || "").split(" ")[0])}. Your order is placed.</h2>
+        <p style="margin:0 0 18px;color:#5E574D">Order <b>${h(o.ref)}</b> · paid ${rupees(o.amount)}</p>${itemsTable(o)}
+        <h3 style="margin:22px 0 8px;font-size:15px">Shipping to</h3><p style="margin:0;line-height:1.6">${h(c.name)}<br>${h(addr)}</p>
+        <h3 style="margin:22px 0 8px;font-size:15px">What happens next</h3>
+        <p style="margin:0;line-height:1.6">Your sculpture is made to order — printed, refined and hand‑painted in about ${h(config.makeDays)} days. It reaches you ${h(config.deliveryDays)} days after dispatch, and we'll message you the tracking link when it ships.</p>
+        <p style="margin:22px 0 0"><a href="${wa}" style="display:inline-block;background:#17171B;color:#F5F1EA;text-decoration:none;padding:12px 22px;border-radius:999px">${h(contact)}</a></p>
+        <p style="margin:18px 0 0;font-size:12px;color:#8A8276">Please don't reply to this email — reach us on WhatsApp or Instagram. · <a href="${SITE}" style="color:#8A8276">zunar.in</a></p>`),
+    }));
+  }
+  const r = await Promise.allSettled(jobs);
+  r.forEach((x) => { if (x.status === "rejected") console.error("[zunar-api] mail failed:", x.reason && x.reason.message); });
+  console.log(`[zunar-api] mails for ${o.ref}: ${r.filter((x) => x.status === "fulfilled").length}/${r.length} sent`);
+}
+
+// Safety net: if a buyer pays and closes the page before our checkout confirms it,
+// ask Razorpay every 3 minutes about recent unpaid orders and record the paid ones.
+async function reconcile() {
+  if (!KEY_ID || !KEY_SECRET) return;
+  const since = Date.now() - 48 * 3600 * 1000;
+  for (const o of loadOrders().filter((x) => x.status === "created" && Date.parse(x.at) > since)) {
+    try {
+      const ro = await razorpay("orders/" + o.order_id);
+      if (ro.status !== "paid") continue;
+      const pays = await razorpay(`orders/${o.order_id}/payments`);
+      const p = (pays.items || []).find((x) => x.status === "captured") || (pays.items || [])[0];
+      markPaid(o, p ? p.id : "", "reconcile");
+    } catch (e) { /* try again next round */ }
+  }
+}
+setInterval(() => reconcile().catch(() => {}), 3 * 60 * 1000);
+setTimeout(() => reconcile().catch(() => {}), 20 * 1000);
+
 // ---------- handlers ----------
 async function createOrder(req, res) {
   if (!KEY_ID || !KEY_SECRET) throw new HttpError(503, "Online payment is not set up yet.");
@@ -115,7 +196,7 @@ async function createOrder(req, res) {
   };
   if (!cust.name) throw new HttpError(400, "Please enter your name.");
   if (!/^[6-9]\d{9}$/.test(cust.phone)) throw new HttpError(400, "Please enter a valid 10-digit mobile number.");
-  if (cust.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cust.email)) throw new HttpError(400, "Please check your email address.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cust.email)) throw new HttpError(400, "Please enter a valid email — we send your order confirmation there.");
   if (cust.addr.length < 8 || !cust.city || !cust.state) throw new HttpError(400, "Please enter your full address.");
   if (!/^[1-9]\d{5}$/.test(cust.pin)) throw new HttpError(400, "Please enter a valid 6-digit PIN code.");
 
@@ -141,8 +222,7 @@ async function verifyPayment(req, res) {
   if (!ok) throw new HttpError(400, "Payment could not be verified.");
   const rec = loadOrders().find((o) => o.order_id === oid);
   if (!rec) throw new HttpError(404, "Order not found.");
-  saveOrder({ order_id: oid, status: "paid", payment_id: pid });
-  console.log(`[zunar-api] PAID ${rec.ref} ${rupees(rec.amount)} ${rec.customer && rec.customer.name}`);
+  markPaid(rec, pid, "checkout");
   json(res, 200, { ok: true, ref: rec.ref, amount: rec.amount });
 }
 
