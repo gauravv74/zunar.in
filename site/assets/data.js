@@ -25,6 +25,7 @@ window.ZUNAR_FINISHES = {
   stone:      { name: "Stone grey",   base: "#A9A49C", bg: "#E8E0D3" },
   gold:       { name: "Antique gold", base: "#C9A24A", bg: "#2A2A31" },
   blackgold:  { name: "Black & gold, hand‑painted", base: "#1F1F24", bg: "#2A2A31" },
+  redgold:    { name: "Red & gold, hand‑painted", base: "#B3261E", bg: "#2A2A31" },
 };
 
 window.ZUNAR_COLLECTIONS = {
@@ -53,6 +54,22 @@ window.ZUNAR_PRODUCTS = [
     short: "Swamy Ayyappa in black and gold, seated beneath a carved temple arch with a soft light above.",
     description: "Swamy Ayyappa sits in his familiar yogic pose, the yoga‑patta band across his knees, beneath a carved temple arch. Every detail — the gold kireedam, the jewellery and the red‑and‑white garland — is painted by hand over a deep black body, and a soft light above the arch lifts the whole piece in the evening. Printed in fine layers, cleaned and refined by hand, then painted detail by detail. Made to order, for the pooja room or a Sabarimala devotee's home.",
     material: "3D print, hand‑painted, with built‑in light",
+  },
+
+  {
+    id: "floating-hanuman-ji", name: "Floating Hanuman Ji", collection: "divine",
+    price: 1499, badge: "New",
+    sizes: [["One size", 0]],
+    finishes: ["redgold"],
+    images: ["/img/hanuman-1.jpg", "/img/hanuman-2.jpg", "/img/hanuman-3.jpg", "/img/hanuman-4.jpg", "/img/hanuman-5.jpg"],
+    video: "/video/hanuman-reel.mp4", poster: "/video/hanuman-reel.jpg",
+    videoLink: "▶ Watch it float",
+    videoEyebrow: "See it float",
+    videoHead: "Hanuman ji,<br><i>floating before your eyes.</i>",
+    videoSteps: ["Set Hanuman ji above the base.", "Switch it on — he floats in mid‑air.", "A soft ring of light glows beneath him."],
+    short: "Hanuman ji in flight, gada raised high — floating in mid‑air above a glowing light base.",
+    description: "Hanuman ji leaps through the air, his gada raised high and red dhoti flowing, hand‑painted in red and gold with a white‑and‑red garland. A magnetic base holds him floating in mid‑air above a soft ring of light — switch it on and he hovers right in front of your eyes. For the pooja room, a desk or a gift for someone who loves Bajrangbali.",
+    material: "Hand‑painted figure, magnetic floating base with light ring",
   },
 
   // Add new sculptures here — copy the entry above and change id, name, price, images…
