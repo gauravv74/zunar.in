@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 </head>
 <body>
 <div id="z-header"></div>
@@ -32,16 +32,16 @@
 <section class="zw section" style="display:flex;flex-wrap:wrap;gap:48px">
   <h2 class="h2" style="flex:1 1 280px">What it's <i>made of</i></h2>
   <div class="prose" style="flex:2 1 480px">
-    <p>We print in <b>PLA</b>, a plant‑based material made from corn starch. It is light, strong and takes paint beautifully. Our finishes — bone white, matte graphite, terracotta, stone grey and antique gold — are hand‑applied, so no two pieces are exactly alike.</p>
+    <p>Our sculptures are 3D printed in fine layers, then cleaned, refined and painted by hand — the gold, the jewellery, every small detail. No two pieces are exactly alike.</p>
     <p>Because every sculpture is made to order, we don't hold unsold stock. It takes a little longer — about <span class="c-make"></span> days to make — but nothing is wasted, and your piece is made for you.</p>
     <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="zbtn dark" href="/shop">Shop sculptures</a><a class="zbtn ghost c-ig" target="_blank" rel="noopener"></a></p>
   </div>
 </section>
 </main>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=4"></script>
-<script src="/assets/art.js?v=4"></script>
-<script src="/assets/app.js?v=4"></script>
+<script src="/assets/data.js?v=5"></script>
+<script src="/assets/art.js?v=5"></script>
+<script src="/assets/app.js?v=5"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const C = ZUNAR_CONFIG, money = Zunar.money;
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
   set(".c-ig", "@" + C.instagram); set(".c-email", C.email);
   document.querySelectorAll("a.c-ig").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
   document.querySelectorAll("a.c-email").forEach((a) => (a.href = "mailto:" + C.email));
-  document.getElementById("art1").innerHTML = ZunarArt.svg("seedhi-spiral", "terracotta");
+  document.getElementById("art1").innerHTML = '<img src="/img/ayyappa-4.jpg" alt="Painting a Zunar sculpture by hand" style="width:100%;height:100%;object-fit:cover">';
 });
 </script>
 </body>

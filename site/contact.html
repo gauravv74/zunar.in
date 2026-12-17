@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 </head>
 <body>
 <div id="z-header"></div>
@@ -29,9 +29,9 @@
 </section>
 </main>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=4"></script>
-<script src="/assets/art.js?v=4"></script>
-<script src="/assets/app.js?v=4"></script>
+<script src="/assets/data.js?v=5"></script>
+<script src="/assets/art.js?v=5"></script>
+<script src="/assets/app.js?v=5"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const C = ZUNAR_CONFIG, money = Zunar.money;
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("a.c-email").forEach((a) => (a.href = "mailto:" + C.email));
   document.querySelectorAll("a.c-ig-card").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
   if (C.whatsapp) document.getElementById("ways").insertAdjacentHTML("beforeend", `<a class="panel" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:8px"><div class="eyebrow">WhatsApp</div><div style="font-size:20px">+${C.whatsapp}</div><div class="muted" style="font-size:14px">Order updates and quick questions.</div></a>`);
-  document.getElementById("art2").innerHTML = ZunarArt.svg("gaanth-knot", "gold");
+  document.getElementById("art2").innerHTML = '<img src="/img/ayyappa-2.jpg" alt="Swamy Ayyappa sculpture by Zunar" style="width:100%;height:100%;object-fit:cover">';
 });
 </script>
 </body>

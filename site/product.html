@@ -8,116 +8,187 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <style>
-.pd{display:flex;flex-wrap:wrap;gap:56px;padding-top:28px;padding-bottom:96px;align-items:flex-start}
-.pd-media{flex:1 1 520px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px}
+.pd{display:flex;flex-wrap:wrap;gap:56px;padding-top:24px;padding-bottom:72px;align-items:flex-start}
+.pd-media{flex:1 1 520px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px;min-width:0}
 .pd-media .pmedia{border-radius:24px;aspect-ratio:4/5;max-height:80vh}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap}
 .thumbs button{width:72px;height:72px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--sand)}
 .thumbs button.on{border-color:var(--ink)}
 .thumbs svg,.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.pd-info{flex:1 1 400px;display:flex;flex-direction:column;gap:26px}
+.strip{display:none}
+.pd-info{flex:1 1 400px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.ptitle{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.02}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price-row b{font-size:26px;font-weight:600}
+.buy-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.buy-row .zbtn{min-height:54px;font-size:16px;padding:0 12px}
 .opt-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .swatch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:14px}
 .swatch i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
 .swatch.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;text-align:center}
+.trust div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 8px;line-height:1.35}
+.trust span{display:block;font-size:20px;margin-bottom:4px}
 .specs{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:15px}
 .specs dt{color:var(--muted)}.specs dd{margin:0}
+.making{background:var(--ink);color:var(--bone)}
+.making .zw{display:grid;grid-template-columns:minmax(0,360px) minmax(0,460px);grid-template-areas:"v h" "v s";column-gap:64px;row-gap:24px;align-items:center;justify-content:center;padding-top:88px;padding-bottom:88px}
+.mhead{grid-area:h;align-self:end;display:flex;flex-direction:column;gap:14px}
+.vwrap{grid-area:v;position:relative;width:100%;max-width:min(360px,calc(72vh * 9 / 16));justify-self:center}
+.vwrap video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000}
+.snd{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:rgba(23,23,27,.75);color:#fff;font:500 13px var(--sans);padding:9px 14px;cursor:pointer}
+.msteps{grid-area:s;align-self:start;display:flex;flex-direction:column;gap:22px}
+.msteps ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.msteps li{display:flex;gap:16px;align-items:baseline;color:#D9D2C5;font-size:16px;line-height:1.5}
+.msteps li b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--facet);min-width:36px}
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(245,241,234,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .2s}
+.sticky-buy.show{transform:none}
+.sticky-buy .t{flex:1;min-width:0}
+.sticky-buy .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.sticky-buy .zbtn{min-height:48px;padding:0 22px}
 @media (max-width:900px){.pd-media{position:static}}
+@media (max-width:640px){
+  .crumbs{display:none}
+  .pd{gap:20px;padding-top:0}
+  .pd-media{flex-basis:100%;margin:0 -20px;width:calc(100% + 40px)}
+  .pd-media .main,.thumbs{display:none}
+  .strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip img{flex:0 0 84%;aspect-ratio:4/5;max-height:62vh;object-fit:cover;border-radius:18px;scroll-snap-align:center}
+  .count{font-size:12px;color:var(--muted);text-align:center}
+  .pd-info{flex-basis:100%;gap:18px}
+  .making .zw{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "v" "s";row-gap:24px;padding-top:48px;padding-bottom:56px}
+  .mhead{text-align:center;align-items:center}
+  .sticky-buy{display:flex}
+  body{padding-bottom:76px}
+}
 </style>
 </head>
 <body>
 <div id="z-header"></div>
-<main class="zw">
-  <nav class="crumbs" id="crumbs"></nav>
-  <div class="pd" id="pd"></div>
-  <section style="padding-bottom:96px">
+<main>
+  <div class="zw"><nav class="crumbs" id="crumbs"></nav><div class="pd" id="pd"></div></div>
+  <section class="making" id="making" hidden></section>
+  <section class="zw section" id="more-wrap" hidden>
     <div class="sec-head"><h2 class="h2" style="font-size:clamp(32px,4vw,48px)">You may also like</h2><a href="/shop" class="link-u">View all →</a></div>
     <div class="zg4" id="more"></div>
   </section>
 </main>
+<div class="sticky-buy" id="sticky"></div>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=4"></script>
-<script src="/assets/art.js?v=4"></script>
-<script src="/assets/app.js?v=4"></script>
+<script src="/assets/data.js?v=5"></script>
+<script src="/assets/art.js?v=5"></script>
+<script src="/assets/app.js?v=5"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { $, esc, money, media, card, cart } = Zunar, FIN = ZUNAR_FINISHES, COL = ZUNAR_COLLECTIONS, C = ZUNAR_CONFIG;
-  const id = new URL(location.href).searchParams.get("id");
-  const p = Zunar.byId(id);
+  const { $, esc, money, media, card, cart } = Zunar, FIN = ZUNAR_FINISHES, C = ZUNAR_CONFIG;
+  const p = Zunar.byId(new URL(location.href).searchParams.get("id"));
   if (!p) {
     $("#pd").innerHTML = `<div style="padding:80px 0;display:flex;flex-direction:column;gap:20px"><h1 class="h2">We couldn't find that sculpture.</h1><a class="zbtn dark" href="/shop" style="align-self:flex-start">Back to the shop</a></div>`;
     return;
   }
   document.title = p.name + " — Zunar";
   document.querySelector('meta[name="description"]').content = p.short;
-  $("#crumbs").innerHTML = `<a href="/">Home</a><span>/</span><a href="/shop?c=${p.collection}">${esc(COL[p.collection].name)}</a><span>/</span><span>${esc(p.name)}</span>`;
+  $("#crumbs").innerHTML = `<a href="/">Home</a><span>/</span><a href="/shop">Shop</a><span>/</span><span>${esc(p.name)}</span>`;
 
   let size = 0, finish = p.finishes[0], qty = 1, img = 0;
   const photos = p.images && p.images.length ? p.images : null;
+  const many = (a) => a.length > 1;
 
   function render() {
     const unit = p.price + p.sizes[size][1];
     const thumbs = photos
       ? photos.map((src, i) => `<button class="${i === img ? "on" : ""}" data-img="${i}" aria-label="Photo ${i + 1}"><img src="${esc(src)}" alt=""></button>`).join("")
       : p.finishes.map((f) => `<button class="${f === finish ? "on" : ""}" data-fin="${f}" aria-label="${esc(FIN[f].name)}">${ZunarArt.svg(p.id, f)}</button>`).join("");
+    const strip = photos ? photos.map((src, i) => `<img src="${esc(src)}" alt="${esc(p.name)}, photo ${i + 1}" ${i ? 'loading="lazy"' : ""}>`).join("") : `<div class="pmedia" style="flex:0 0 84%">${ZunarArt.svg(p.id, finish)}</div>`;
     $("#pd").innerHTML = `
       <div class="pd-media">
-        <div class="pmedia">${photos ? media(p, finish, img) : ZunarArt.svg(p.id, finish)}${p.badge ? `<span class="ptag">${esc(p.badge)}</span>` : ""}</div>
+        <div class="pmedia main">${photos ? media(p, finish, img) : ZunarArt.svg(p.id, finish)}${p.badge ? `<span class="ptag">${esc(p.badge)}</span>` : ""}</div>
         <div class="thumbs">${thumbs}</div>
-        ${p.video ? `<div style="margin-top:20px;display:flex;flex-direction:column;gap:10px"><div class="opt-label" style="margin:0">Watch it being made</div><video src="${esc(p.video)}" ${p.poster ? `poster="${esc(p.poster)}"` : ""} controls playsinline preload="none" style="width:min(100%,340px);aspect-ratio:9/16;border-radius:18px;background:#17171B;object-fit:cover"></video></div>` : ""}
-        ${photos ? "" : `<p class="muted" style="font-size:13px;margin:0">Illustration of the design. Every piece is printed and painted by hand, so small variations are normal.</p>`}
+        <div class="strip" id="strip">${strip}</div>
+        ${photos && many(photos) ? `<div class="count strip-count" id="count">1 / ${photos.length} · swipe for more</div>` : ""}
       </div>
       <div class="pd-info">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div class="pcat">${esc(COL[p.collection].name)}</div>
-          <h1 class="h1" style="font-size:clamp(40px,5vw,64px)">${esc(p.name)}</h1>
-          <div style="font-size:22px">${money(unit)}</div>
-          <p class="lead" style="font-size:17px">${esc(p.short)}</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${p.badge ? `<div class="eyebrow">${esc(p.badge)} · Made to order</div>` : `<div class="eyebrow">Made to order</div>`}
+          <h1 class="ptitle">${esc(p.name)}</h1>
+          <div class="price-row"><b>${money(unit * qty)}</b><span class="muted" style="font-size:14px">incl. taxes · ${unit >= C.freeShippingAbove ? "free shipping" : "shipping at checkout"}</span></div>
         </div>
-        <div><div class="opt-label">Finish — <span style="font-weight:400;text-transform:none;letter-spacing:0">${esc(FIN[finish].name)}</span></div>
-          <div class="opts">${p.finishes.map((f) => `<button class="swatch${f === finish ? " on" : ""}" data-fin="${f}"><i style="background:${FIN[f].base}"></i>${esc(FIN[f].name)}</button>`).join("")}</div></div>
-        <div><div class="opt-label">Size</div>
-          <div class="opts">${p.sizes.map((s, i) => `<button class="chip${i === size ? " on" : ""}" data-size="${i}">${esc(s[0])}${s[1] ? ` · +${money(s[1])}` : ""}</button>`).join("")}</div></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-          <div class="qty" style="margin:0;min-height:48px"><button data-qd="-1" aria-label="Decrease" style="height:46px;width:40px">−</button><span>${qty}</span><button data-qd="1" aria-label="Increase" style="height:46px;width:40px">+</button></div>
-          <button class="zbtn dark" id="add" style="flex:1 1 200px">Add to cart · ${money(unit * qty)}</button>
+        <div class="buy-row">
+          <button class="zbtn dark" id="buy">Buy now</button>
+          <button class="zbtn ghost" id="add">Add to cart</button>
         </div>
-        <button class="zbtn ghost block" id="buy">Buy now</button>
-        <div class="panel" style="padding:20px;display:flex;flex-direction:column;gap:8px;font-size:14px">
-          <div>🛠 Made to order — printed and finished in ${esc(C.makeDays)} days</div>
-          <div>🚚 Delivered ${esc(C.deliveryDays)} days after dispatch · free above ${money(C.freeShippingAbove)}</div>
-          <div>🎁 Ships boxed with a note card — ready to gift</div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <div class="qty" style="margin:0"><button data-qd="-1" aria-label="Decrease" style="height:40px;width:40px">−</button><span>${qty}</span><button data-qd="1" aria-label="Increase" style="height:40px;width:40px">+</button></div>
+          ${p.video ? `<a href="#making" class="link-u" style="font-size:14px">▶ Watch it being made</a>` : ""}
+        </div>
+        <p class="lead" style="font-size:16px;margin:0">${esc(p.short)}</p>
+        ${many(p.finishes) ? `<div><div class="opt-label">Finish — <span style="font-weight:400;text-transform:none;letter-spacing:0">${esc(FIN[finish].name)}</span></div>
+          <div class="opts">${p.finishes.map((f) => `<button class="swatch${f === finish ? " on" : ""}" data-fin="${f}"><i style="background:${FIN[f].base}"></i>${esc(FIN[f].name)}</button>`).join("")}</div></div>` : ""}
+        ${many(p.sizes) ? `<div><div class="opt-label">Size</div>
+          <div class="opts">${p.sizes.map((s, i) => `<button class="chip${i === size ? " on" : ""}" data-size="${i}">${esc(s[0])}${s[1] ? ` · +${money(s[1])}` : ""}</button>`).join("")}</div></div>` : ""}
+        <div class="trust">
+          <div><span>🛠</span>Made for you in ${esc(C.makeDays)} days</div>
+          <div><span>🚚</span>Ships across India</div>
+          <div><span>🔒</span>Secure UPI & card payment</div>
         </div>
         <div style="border-top:1px solid var(--line2)">
-          <details class="faq" open><summary>About this sculpture</summary><p>${esc(p.description)}</p></details>
+          <details class="faq"${innerWidth > 640 ? " open" : ""}><summary>About this sculpture</summary><p>${esc(p.description)}</p></details>
           <details class="faq"><summary>Details</summary>
-            <dl class="specs" style="margin:14px 0 0"><dt>Material</dt><dd>${esc(p.material || "PLA (plant‑based), hand‑painted")}</dd><dt>Size${p.sizes.length > 1 ? "s" : ""}</dt><dd>${p.sizes.map((s) => esc(s[0])).join(", ")}</dd>${p.weight ? `<dt>Weight</dt><dd>${esc(p.weight)}</dd>` : ""}${p.printHours ? `<dt>Print time</dt><dd>About ${p.printHours} hours (small)</dd>` : ""}<dt>Finish</dt><dd>${p.finishes.map((f) => esc(FIN[f].name)).join(", ")}</dd></dl></details>
-          <details class="faq"><summary>Care</summary><p>Dust with a soft dry brush or cloth. Keep away from direct sun through glass, car dashboards and heaters — PLA softens above 55°C. Not for outdoor use.</p></details>
-          <details class="faq"><summary>Shipping &amp; returns</summary><p>Every piece is made for you, so we can't take returns for a change of mind. If it arrives damaged, send us a photo within 48 hours of delivery and we will reprint it free. <a class="link-u" href="/help#returns">Read more</a></p></details>
+            <dl class="specs" style="margin:14px 0 0"><dt>Material</dt><dd>${esc(p.material || "PLA (plant‑based), hand‑painted")}</dd><dt>Size${many(p.sizes) ? "s" : ""}</dt><dd>${p.sizes.map((s) => esc(s[0])).join(", ")}</dd>${p.weight ? `<dt>Weight</dt><dd>${esc(p.weight)}</dd>` : ""}${p.printHours ? `<dt>Print time</dt><dd>About ${p.printHours} hours</dd>` : ""}<dt>Finish</dt><dd>${p.finishes.map((f) => esc(FIN[f].name)).join(", ")}</dd></dl></details>
+          <details class="faq"><summary>Shipping &amp; returns</summary><p>Made to order in ${esc(C.makeDays)} days, then delivered in ${esc(C.deliveryDays)} days. Free shipping above ${money(C.freeShippingAbove)}. Every piece is made for you, so we can't take returns for a change of mind — but if it arrives damaged, send us the unboxing video within 48 hours and we will remake it free. <a class="link-u" href="/help#returns">Read more</a></p></details>
+          <details class="faq"><summary>Care</summary><p>Dust with a soft dry brush or cloth. Keep away from direct sun, heaters and water. Indoor use only.</p></details>
         </div>
       </div>`;
+    $("#sticky").innerHTML = `<div class="t"><div style="font-weight:500">${esc(p.name)}</div><div class="muted">${money(unit * qty)}</div></div><button class="zbtn dark" data-buy="1">Buy now</button>`;
+    const st = $("#strip"), ct = $("#count");
+    if (st && ct) st.addEventListener("scroll", () => {
+      const i = Math.round(st.scrollLeft / (st.firstElementChild.offsetWidth + 8));
+      ct.textContent = `${Math.min(i + 1, photos.length)} / ${photos.length}`;
+    }, { passive: true });
+    watchBuy();
   }
 
+  const buyNow = () => { cart.add(p.id, size, finish, qty); location.href = "/checkout"; };
+  $("#sticky").addEventListener("click", (e) => { if (e.target.closest("[data-buy]")) buyNow(); });
   $("#pd").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "buy") return buyNow();
+    if (b.id === "add") { cart.add(p.id, size, finish, qty); Zunar.toast(`Added to your cart`); Zunar.openCart(true); return; }
     if (b.dataset.fin) finish = b.dataset.fin;
     if (b.dataset.size) size = +b.dataset.size;
     if (b.dataset.img) img = +b.dataset.img;
     if (b.dataset.qd) qty = Math.max(1, Math.min(10, qty + +b.dataset.qd));
-    if (b.id === "add") { cart.add(p.id, size, finish, qty); Zunar.toast(`Added ${p.name} to your cart`); Zunar.openCart(true); return; }
-    if (b.id === "buy") { cart.add(p.id, size, finish, qty); location.href = "/checkout"; return; }
-    const v = document.querySelector("#pd video"); const t = v ? v.currentTime : 0, playing = v && !v.paused;
     render();
-    const nv = document.querySelector("#pd video"); if (nv && t) { nv.currentTime = t; if (playing) nv.play(); }
   });
+
+  // Sticky "Buy now" bar on phones, shown once the main button scrolls away.
+  let io;
+  function watchBuy() {
+    if (io) io.disconnect();
+    io = new IntersectionObserver(([en]) => $("#sticky").classList.toggle("show", !en.isIntersecting && en.boundingClientRect.top < 0));
+    io.observe($("#buy"));
+  }
   render();
 
-  const more = ZUNAR_PRODUCTS.filter((x) => x.id !== p.id && x.collection === p.collection)
-    .concat(ZUNAR_PRODUCTS.filter((x) => x.collection !== p.collection)).slice(0, 4);
-  $("#more").innerHTML = more.map(card).join("");
+  if (p.video) {
+    const m = $("#making"); m.hidden = false;
+    m.innerHTML = `<div class="zw">
+      <div class="vwrap"><video src="${esc(p.video)}" ${p.poster ? `poster="${esc(p.poster)}"` : ""} muted loop playsinline preload="metadata"></video><button class="snd" id="snd">🔇 Tap for sound</button></div>
+      <div class="mhead"><div class="eyebrow" style="color:var(--facet)">Watch it being made</div>
+        <h2 class="h2" style="font-size:clamp(34px,4.5vw,52px)">From a printer<br><i>to your pooja room.</i></h2></div>
+      <div class="msteps"><ol><li><b>01</b>Printed in fine layers, over many hours.</li><li><b>02</b>Cleaned and refined by hand.</li><li><b>03</b>Painted detail by detail — gold, jewellery, garland.</li></ol></div></div>`;
+    const v = m.querySelector("video"), snd = $("#snd");
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 }).observe(v);
+    snd.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } snd.textContent = v.muted ? "🔇 Tap for sound" : "🔊 Sound on"; };
+    v.onclick = () => (v.paused ? v.play() : v.pause());
+  }
+
+  const more = ZUNAR_PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4);
+  if (more.length) { $("#more-wrap").hidden = false; $("#more").innerHTML = more.map(card).join(""); }
 });
 </script>
 </body>

@@ -10,168 +10,162 @@
 <meta property="og:description" content="Sculpted slowly, layer by layer. Hand-finished in India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <style>
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:64px;padding-bottom:80px}
-.hero-art{flex:1 1 440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.hero-art .pmedia{border-radius:24px}
-.hero-art .tall{grid-row:span 2;aspect-ratio:auto;min-height:100%}
-.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-top:28px;padding-bottom:28px}
-.colcard .pmedia{border-radius:20px}
-.step{display:flex;flex-direction:column;gap:14px}
-.step b{font-family:var(--serif);font-weight:400;font-size:44px;color:var(--kiln);line-height:1}
-.gift{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--bone)}
-.gift .pmedia{aspect-ratio:1/1;border-radius:14px}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero-txt{flex:1 1 440px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.hero-img{flex:1 1 440px;position:relative;display:block;border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:82vh;background:var(--sand)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,88px);line-height:.98;letter-spacing:-.01em}
+.hero .price{font-size:22px;font-weight:600}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btns .zbtn{min-height:54px;font-size:16px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:28px;padding-bottom:28px}
+.values b{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.values span{font-size:14px;color:var(--muted)}
+.making{background:var(--ink);color:var(--bone)}
+.making .zw{display:grid;grid-template-columns:minmax(0,360px) minmax(0,460px);grid-template-areas:"v h" "v s";column-gap:64px;row-gap:24px;align-items:center;justify-content:center;padding-top:88px;padding-bottom:88px}
+.mhead{grid-area:h;align-self:end;display:flex;flex-direction:column;gap:14px}
+.vwrap{grid-area:v;position:relative;width:100%;max-width:min(360px,calc(72vh * 9 / 16));justify-self:center}
+.vwrap video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000}
+.snd{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:rgba(23,23,27,.75);color:#fff;font:500 13px var(--sans);padding:9px 14px;cursor:pointer}
+.msteps{grid-area:s;align-self:start;display:flex;flex-direction:column;gap:22px}
+.msteps ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.msteps li{display:flex;gap:16px;align-items:baseline;color:#D9D2C5;font-size:16px;line-height:1.5}
+.msteps li b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--facet);min-width:36px}
+.soon{display:flex;flex-direction:column;justify-content:center;gap:14px;border-radius:16px;border:1px dashed var(--line2);padding:28px;aspect-ratio:4/5;background:var(--paper)}
+@media (max-width:900px){.values{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .hero{gap:0;padding-top:0;padding-bottom:48px}
+  .hero-img{order:-1;flex-basis:100%;margin:0 -20px;width:calc(100% + 40px);border-radius:0;aspect-ratio:auto;height:54vh;min-height:300px}
+  .hero-img img{object-position:50% 35%}
+  #h-short{order:5;font-size:16px}
+  .hero-txt{gap:12px;padding-top:18px}
+  .hero h1{font-size:40px}
+  .hero .btns{display:grid;grid-template-columns:1fr 1fr}
+  .hero .btns .zbtn{padding:0 10px}
+  .values{gap:18px 16px;padding-top:24px;padding-bottom:24px}
+  .making .zw{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "v" "s";row-gap:24px;padding-top:48px;padding-bottom:56px}
+  .mhead{text-align:center;align-items:center}
+  .soon{aspect-ratio:auto}
+}
 </style>
 </head>
 <body>
 <div id="z-header"></div>
 
 <main>
-<!-- Hero -->
-<section class="zw hero">
-  <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:24px">
-    <div class="eyebrow">3D printed sculptures</div>
-    <h1 class="h1">Sculpted slowly,<br><i>layer by layer.</i></h1>
-    <p class="lead" style="max-width:460px">Divine forms and modern sculptures, digitally carved, printed in fine layers and finished by hand in India. Made to order, for homes that like a little quiet.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a href="/shop" class="zbtn dark">Shop sculptures</a>
-      <a href="/about" class="zbtn ghost">How we make them</a>
-    </div>
+<!-- Hero: featured sculpture -->
+<section class="zw hero" id="hero">
+  <div class="hero-txt">
+    <div class="eyebrow" id="h-eb">New · Divine collection</div>
+    <h1>Swamy Ayyappa,<br><i>in light.</i></h1>
+    <p class="lead" style="max-width:480px" id="h-short"></p>
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="price" id="h-price"></span><span class="muted" style="font-size:14px">Made to order · Ships across India</span></div>
+    <div class="btns"><button class="zbtn dark" id="h-buy">Buy now</button><a class="zbtn ghost" id="h-view">View details</a></div>
   </div>
-  <div class="hero-art">
-    <a href="/ayyappa" class="pmedia tall" data-art="swamy-ayyappa-light-sculpture:blackgold"><span class="ptag">New · Swamy Ayyappa</span></a>
-    <a href="/product?id=dhyana-buddha" class="pmedia" data-art="dhyana-buddha:stone"></a>
-    <a href="/product?id=lahar-wave" class="pmedia" data-art="lahar-wave:terracotta"></a>
-  </div>
+  <a class="hero-img" id="h-img"><span class="ptag">New</span></a>
 </section>
 
 <!-- Values -->
 <section style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)">
   <div class="zw values">
-    <div><div style="font-weight:600;font-size:15px">Made to order</div><div class="muted" style="font-size:14px;margin-top:4px">Printed for you, not pulled from a shelf.</div></div>
-    <div><div style="font-weight:600;font-size:15px">Hand‑finished</div><div class="muted" style="font-size:14px;margin-top:4px">Sanded, primed and painted by hand.</div></div>
-    <div><div style="font-weight:600;font-size:15px">Plant‑based material</div><div class="muted" style="font-size:14px;margin-top:4px">Printed in PLA, made from corn starch.</div></div>
-    <div><div style="font-weight:600;font-size:15px">Gift‑ready</div><div class="muted" style="font-size:14px;margin-top:4px">Every piece ships boxed, with a note card.</div></div>
+    <div><b>Made to order</b><span>Printed for you, not pulled from a shelf.</span></div>
+    <div><b>Hand‑painted</b><span>Every detail finished by hand.</span></div>
+    <div><b>Secure payment</b><span>UPI, cards & netbanking via Razorpay.</span></div>
+    <div><b>Gift‑ready</b><span>Ships boxed, safe and ready to give.</span></div>
   </div>
 </section>
 
-<!-- Collections -->
-<section class="zw" style="padding-top:96px;padding-bottom:32px">
-  <div class="sec-head"><h2 class="h2">Shop by collection</h2><a href="/shop" class="link-u">View all sculptures →</a></div>
-  <div class="zg3" id="cols"></div>
-</section>
+<!-- Making-of video -->
+<section class="making" id="making" hidden></section>
 
-<!-- Products -->
+<!-- Shop -->
 <section class="zw section" id="shop">
   <div class="sec-head">
-    <div style="display:flex;flex-direction:column;gap:10px"><div class="eyebrow">First drop</div><h2 class="h2">The opening collection</h2></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap" id="filters"></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><div class="eyebrow">The collection</div><h2 class="h2">Sculpted slowly, <i>layer by layer.</i></h2></div>
+    <a href="/shop" class="link-u">Shop all →</a>
   </div>
   <div class="zg4" id="grid"></div>
-  <div style="text-align:center;margin-top:48px"><a href="/shop" class="zbtn ghost">See all <span id="nall"></span> sculptures</a></div>
 </section>
 
-<!-- Divine band -->
-<section id="divine" style="background:var(--ink);color:var(--bone)">
-  <div class="zw" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:96px;padding-bottom:96px">
-    <a href="/ayyappa" class="pmedia" style="flex:1 1 420px;aspect-ratio:4/5;max-width:520px;border-radius:24px" data-art="swamy-ayyappa-light-sculpture:blackgold"></a>
-    <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:22px">
-      <h2 class="h2" style="font-size:clamp(40px,5vw,64px)">Old stories,<br><i>new forms.</i></h2>
-      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.65;color:#D9D2C5">Our Divine collection brings Swamy Ayyappa, Ganesha, Buddha, Shiva and Krishna home in clean lines and hand‑painted detail — for the pooja corner, the work desk, or the shelf you look at every morning.</p>
-      <a href="/shop?c=divine" class="zbtn light" style="align-self:flex-start">Explore Divine</a>
+<!-- Custom -->
+<section class="zw" style="padding-bottom:88px">
+  <div class="panel" style="border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+    <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:10px">
+      <div class="eyebrow">Custom & gifting</div>
+      <h2 class="h2" style="font-size:clamp(30px,4vw,46px)">Want a deity or design of your own?</h2>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:var(--body)">We make custom sculptures, return gifts for weddings and festive gifts for teams. Tell us your idea and we'll send a design and a quote.</p>
     </div>
-  </div>
-</section>
-
-<!-- Process -->
-<section class="zw section">
-  <div style="display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:40px">
-    <div class="eyebrow">How a Zunar is made</div>
-    <h2 class="h2">From a single line to a sculpture</h2>
-  </div>
-  <div class="zg3">
-    <div class="panel step"><b>01</b><div style="font-size:19px;font-weight:600">Sculpted digitally</div><div style="font-size:15px;line-height:1.6;color:var(--body)">Each form is modelled and refined on screen until every facet sits right.</div></div>
-    <div class="panel step"><b>02</b><div style="font-size:19px;font-weight:600">Printed in layers</div><div style="font-size:15px;line-height:1.6;color:var(--body)">Hundreds of fine layers are built up one at a time, over many hours.</div></div>
-    <div class="panel step"><b>03</b><div style="font-size:19px;font-weight:600">Finished by hand</div><div style="font-size:15px;line-height:1.6;color:var(--body)">Sanded, primed and painted, then checked and packed by the person who made it.</div></div>
-  </div>
-</section>
-
-<!-- Gifting -->
-<section id="gifts" style="background:var(--sand)">
-  <div class="zw" style="padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:36px">
-    <h2 class="h2">Gift a sculpture <i>for the moment</i></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-      <a href="/product?id=vighnaharta-ganesha" class="gift"><div class="pmedia" data-art="vighnaharta-ganesha:bone"></div><span style="font-size:17px;font-weight:500">Housewarming →</span></a>
-      <a href="/product?id=omkara" class="gift"><div class="pmedia" data-art="omkara:gold"></div><span style="font-size:17px;font-weight:500">Diwali &amp; festivals →</span></a>
-      <a href="/product?id=gaanth-knot" class="gift"><div class="pmedia" data-art="gaanth-knot:terracotta"></div><span style="font-size:17px;font-weight:500">Weddings →</span></a>
-      <a href="/contact" class="gift"><div class="pmedia" data-art="bindu-sphere:graphite"></div><span style="font-size:17px;font-weight:500">Corporate gifting →</span></a>
-    </div>
+    <a href="/contact" class="zbtn dark">Ask for a custom piece</a>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="zw section" style="display:flex;flex-wrap:wrap;gap:48px">
-  <h2 class="h2" style="flex:1 1 280px">Before you <i>choose</i></h2>
+<section class="zw" style="padding-bottom:88px;display:flex;flex-wrap:wrap;gap:40px">
+  <h2 class="h2" style="flex:1 1 260px">Before you <i>order</i></h2>
   <div style="flex:2 1 480px;border-top:1px solid var(--line2)" id="faq"></div>
 </section>
 
 <!-- Instagram -->
-<section class="zw" style="padding-bottom:96px">
-  <div class="panel" style="border-radius:28px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<section class="zw" style="padding-bottom:88px">
+  <div class="panel" style="border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
     <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:10px">
-      <h2 class="h2" style="font-size:clamp(32px,4vw,48px);line-height:1.05">Watch them being made.</h2>
-      <p style="margin:0;font-size:16px;color:var(--body)">Prints in progress, new drops first, and the occasional failed print. Follow along on Instagram.</p>
+      <h2 class="h2" style="font-size:clamp(30px,4vw,46px);line-height:1.05">New sculptures, first.</h2>
+      <p style="margin:0;font-size:16px;color:var(--body)">Prints in progress and new drops — follow along on Instagram.</p>
     </div>
-    <a id="ig" class="zbtn dark" target="_blank" rel="noopener">Follow @zunar</a>
+    <a id="ig" class="zbtn ghost" target="_blank" rel="noopener">Follow on Instagram</a>
   </div>
 </section>
 </main>
 
 <div id="z-footer"></div>
 
-<script src="/assets/data.js?v=4"></script>
-<script src="/assets/art.js?v=4"></script>
-<script src="/assets/app.js?v=4"></script>
+<script src="/assets/data.js?v=5"></script>
+<script src="/assets/art.js?v=5"></script>
+<script src="/assets/app.js?v=5"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { $, card, esc } = Zunar, P = ZUNAR_PRODUCTS, COL = ZUNAR_COLLECTIONS, C = ZUNAR_CONFIG;
+  const { $, esc, money, card, cart } = Zunar, P = ZUNAR_PRODUCTS, C = ZUNAR_CONFIG;
+  const f = P.find((p) => p.video) || P[0];
+  const url = "/product?id=" + f.id;
 
-  document.querySelectorAll("[data-art]").forEach((el) => {
-    const [id, fin, bg] = el.dataset.art.split(":");
-    const p = Zunar.byId(id);
-    const tag = el.querySelector(".ptag"); el.innerHTML = p && p.images && p.images.length ? Zunar.media(p, fin, el.closest("#divine") ? 1 : 0) : ZunarArt.svg(id, fin, bg ? { bgColor: bg } : {}); if (tag) el.appendChild(tag);
-  });
+  // hero
+  $("#h-short").textContent = f.short;
+  $("#h-price").textContent = money(f.price);
+  $("#h-view").href = url;
+  const hi = $("#h-img"); hi.href = url;
+  hi.insertAdjacentHTML("afterbegin", f.images && f.images.length ? `<img src="${esc(f.images[0])}" alt="${esc(f.name)}" fetchpriority="high">` : ZunarArt.svg(f.id, f.finishes[0]));
+  $("#h-buy").onclick = () => { cart.add(f.id, 0, f.finishes[0], 1); location.href = "/checkout"; };
 
-  const rep = { divine: ["vighnaharta-ganesha", "bone"], modern: ["gaanth-knot", "terracotta"], busts: ["muse-head", "stone"] };
-  $("#cols").innerHTML = Object.entries(COL).map(([k, c]) => {
-    const n = P.filter((p) => p.collection === k).length;
-    return `<a href="/shop?c=${k}" class="colcard" style="display:flex;flex-direction:column;gap:14px">
-      <div class="pmedia" data-k="${k}">${Zunar.media(Zunar.byId(rep[k][0]), rep[k][1])}</div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-family:var(--serif);font-size:30px">${esc(c.name)}</span><span class="muted" style="font-size:14px">${n} sculptures</span></div></a>`;
-  }).join("");
-
-  let cur = "all";
-  const tabs = [["all", "All"], ...Object.entries(COL).map(([k, c]) => [k, c.name])];
-  function draw() {
-    $("#filters").innerHTML = tabs.map(([k, t]) => `<button class="chip${cur === k ? " on" : ""}" data-k="${k}">${esc(t)}</button>`).join("");
-    const list = (cur === "all" ? P : P.filter((p) => p.collection === cur)).slice(0, 8);
-    $("#grid").innerHTML = list.map(card).join("");
+  // making-of
+  if (f.video) {
+    const m = $("#making"); m.hidden = false;
+    m.innerHTML = `<div class="zw">
+      <div class="vwrap"><video src="${esc(f.video)}" ${f.poster ? `poster="${esc(f.poster)}"` : ""} muted loop playsinline preload="metadata"></video><button class="snd" id="snd">🔇 Tap for sound</button></div>
+      <div class="mhead"><div class="eyebrow" style="color:var(--facet)">Watch it being made</div>
+        <h2 class="h2" style="font-size:clamp(34px,4.5vw,52px)">From a printer<br><i>to your pooja room.</i></h2></div>
+      <div class="msteps"><ol><li><b>01</b>Printed in fine layers, over many hours.</li><li><b>02</b>Cleaned and refined by hand.</li><li><b>03</b>Painted detail by detail — gold, jewellery, garland.</li></ol>
+        <a href="${url}" class="zbtn light" style="align-self:flex-start">Order yours · ${money(f.price)}</a></div></div>`;
+    const v = m.querySelector("video"), snd = $("#snd");
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 }).observe(v);
+    snd.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } snd.textContent = v.muted ? "🔇 Tap for sound" : "🔊 Sound on"; };
+    v.onclick = () => (v.paused ? v.play() : v.pause());
   }
-  $("#filters").onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; draw(); } };
-  draw();
-  $("#nall").textContent = P.length;
+
+  // products + "more coming" card
+  const ig = "https://instagram.com/" + encodeURIComponent(C.instagram);
+  $("#grid").innerHTML = P.slice(0, 7).map(card).join("") +
+    `<a class="soon" href="${ig}" target="_blank" rel="noopener"><div class="eyebrow">Coming soon</div><div style="font-family:var(--serif);font-size:30px;line-height:1.05">More sculptures are on the printer.</div><div class="muted" style="font-size:14px">Follow @${esc(C.instagram)} to see them first →</div></a>`;
 
   const faq = [
-    ["What are the sculptures made of?", "They are printed in PLA, a plant‑based material made from corn starch, then sanded, primed and painted by hand."],
-    ["How long does delivery take?", `Every piece is made to order. We print and finish it in ${C.makeDays} days, and it reaches most cities ${C.deliveryDays} days after dispatch.`],
-    ["Can I choose a colour or size?", "Yes. Every sculpture comes in a few finishes and two sizes — pick them on the product page."],
-    ["How do I pay?", "Pay securely at checkout with UPI, cards, netbanking or wallets through Razorpay. Your sculpture goes into making as soon as the payment is confirmed."],
-    ["Do you make custom sculptures?", "We take a few custom and corporate orders each month. Write to us with your idea and we will send a quote."],
+    ["How do I pay?", "At checkout, through Razorpay — UPI, cards, netbanking or wallets. Your sculpture goes into making as soon as the payment is confirmed."],
+    ["How long does delivery take?", `Every piece is made to order. We make it in ${C.makeDays} days, and it reaches most cities ${C.deliveryDays} days after dispatch.`],
+    ["What if it arrives damaged?", "Send us the unboxing video within 48 hours of delivery and we will remake it free."],
+    ["Do you make custom sculptures?", "Yes — custom deities, return gifts and corporate gifts. Write to us with your idea and we'll send a quote."],
   ];
   $("#faq").innerHTML = faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-
-  const ig = $("#ig"); ig.href = "https://instagram.com/" + encodeURIComponent(C.instagram); ig.textContent = "Follow @" + C.instagram;
+  const igb = $("#ig"); igb.href = ig; igb.textContent = "Follow @" + C.instagram;
 });
 </script>
 </body>

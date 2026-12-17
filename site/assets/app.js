@@ -60,12 +60,12 @@
   };
 
   // ---------- header / footer ----------
-  const NAV = [["/shop", "Shop all"], ["/shop?c=divine", "Divine"], ["/shop?c=modern", "Modern"], ["/shop?c=busts", "Busts & Faces"], ["/#gifts", "Gifting"], ["/about", "Our story"]];
+  const NAV = [["/shop", "Shop"], ["/ayyappa", "Swamy Ayyappa"], ["/about", "Our story"], ["/help", "Help"], ["/contact", "Contact"]];
 
   function header() {
     const here = location.pathname.replace(/\.html$/, "") + location.search;
     const links = NAV.map(([h, t]) => `<a href="${h}"${here === h ? ' class="on"' : ""}>${esc(t)}</a>`).join("");
-    return `<div class="announce">Made to order in India · Hand‑finished · Free shipping above ${money(C.freeShippingAbove)}</div>
+    return `<div class="announce">Made to order in India · Free shipping above ${money(C.freeShippingAbove)}</div>
     <header class="hdr"><div class="zw">
       <div style="display:flex;align-items:center;gap:6px">
         <button class="ibtn menu-btn" id="z-menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17171B" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -98,7 +98,7 @@
           <div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;display:block">${FACET(true)}</span><span style="font-family:Syne,sans-serif;font-weight:800;font-size:20px;letter-spacing:.2em;color:#F5F1EA">ZUNAR</span></div>
           <p style="margin:0;max-width:300px;line-height:1.6">3D printed sculptures, hand‑finished in India.</p>
         </div>
-        <div class="col"><div class="ch">SHOP</div><a href="/shop">All sculptures</a><a href="/shop?c=divine">Divine</a><a href="/shop?c=modern">Modern</a><a href="/shop?c=busts">Busts &amp; Faces</a></div>
+        <div class="col"><div class="ch">SHOP</div><a href="/shop">All sculptures</a><a href="/ayyappa">Swamy Ayyappa</a><a href="/contact">Custom orders</a></div>
         <div class="col"><div class="ch">HELP</div><a href="/help#shipping">Shipping</a><a href="/help#returns">Returns</a><a href="/help#care">Care guide</a><a href="/contact">Contact</a></div>
         <div class="col"><div class="ch">FOLLOW</div><a href="${ig}" target="_blank" rel="noopener">Instagram @${esc(C.instagram)}</a>${C.whatsapp ? `<a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<a href="mailto:${esc(C.email)}">${esc(C.email)}</a></div>
       </div>

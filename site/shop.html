@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 </head>
 <body>
 <div id="z-header"></div>
@@ -29,9 +29,9 @@
   <div class="zg4" id="grid"></div>
 </main>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=4"></script>
-<script src="/assets/art.js?v=4"></script>
-<script src="/assets/app.js?v=4"></script>
+<script src="/assets/data.js?v=5"></script>
+<script src="/assets/art.js?v=5"></script>
+<script src="/assets/app.js?v=5"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, esc, card } = Zunar, P = ZUNAR_PRODUCTS, COL = ZUNAR_COLLECTIONS;
@@ -41,7 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const tabs = [["all", "All"], ...Object.entries(COL).map(([k, c]) => [k, c.name])];
 
   function draw() {
-    $("#filters").innerHTML = tabs.map(([k, t]) => `<button class="chip${cur === k ? " on" : ""}" data-k="${k}">${esc(t)}</button>`).join("");
+    const used = new Set(P.map((p) => p.collection));
+    $("#filters").parentElement.style.display = used.size > 1 ? "" : "none";
+    $("#filters").innerHTML = tabs.filter(([k]) => k === "all" || used.has(k)).map(([k, t]) => `<button class="chip${cur === k ? " on" : ""}" data-k="${k}">${esc(t)}</button>`).join("");
     if (q) { $("#eb").textContent = "Search"; $("#ttl").textContent = `“${url.searchParams.get("q")}”`; }
     else if (cur !== "all") { $("#eb").textContent = "Collection"; $("#ttl").textContent = COL[cur].name; $("#blurb").textContent = COL[cur].blurb; document.title = COL[cur].name + " — Zunar"; }
     else { $("#eb").textContent = "Shop"; $("#ttl").textContent = "All sculptures"; $("#blurb").textContent = "Every piece is printed to order and finished by hand. Choose your size and finish on the product page."; document.title = "Shop sculptures — Zunar"; }
