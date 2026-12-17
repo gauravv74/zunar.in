@@ -17,7 +17,11 @@ site/                 the website (served as-is by nginx)
     art.js            faceted illustrations shown until real photos exist
     app.js            header, footer, cart, search (shared by all pages)
     style.css         shared styles
-  img/                put product photos here
+  img/                product photos
+  video/              making-of reels shown on product pages
+  ayyappa.html        short link zunar.in/ayyappa → the Ayyappa product
+server/
+  api.js              order + Razorpay payment API
 deploy/
   setup-server.sh     one-time setup of the Oracle server
   nginx-zunar.conf    nginx site config
@@ -52,11 +56,20 @@ Everything lives in `site/assets/data.js`:
 
 ### After changing data.js, app.js, art.js or style.css
 
-Change `?v=3` to the next number (`?v=4`) in every `site/*.html`, so browsers fetch the new file instead of a cached copy:
+Change `?v=4` to the next number (`?v=5`) in every `site/*.html`, so browsers fetch the new file instead of a cached copy:
 
 ```bash
-sed -i '' 's/?v=3/?v=4/g' site/*.html
+sed -i '' 's/?v=4/?v=5/g' site/*.html
 ```
+
+## Payments (Razorpay)
+
+Checkout sends the cart to `server/api.js` (Node, no dependencies), which prices it from `data.js`, creates a Razorpay order and verifies the payment signature. The buyer pays in the Razorpay popup (UPI, cards, netbanking, wallets).
+
+- **See orders:** `https://zunar.in/api/orders?token=<ADMIN_TOKEN>` (paid orders, with customer address). Payments also show in the Razorpay dashboard, with the order number, items and address in the payment notes.
+- **Keys:** `/etc/zunar/api.env` on the server (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `ADMIN_TOKEN`). Never commit them. After changing: `sudo systemctl restart zunar-api`.
+- Orders are also saved on the server in `/var/lib/zunar/orders.jsonl`.
+- API log: `journalctl -u zunar-api -n 50`. Pushes that change `server/` restart it automatically.
 
 ## Server
 

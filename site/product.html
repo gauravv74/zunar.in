@@ -8,11 +8,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 <style>
 .pd{display:flex;flex-wrap:wrap;gap:56px;padding-top:28px;padding-bottom:96px;align-items:flex-start}
 .pd-media{flex:1 1 520px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px}
-.pd-media .pmedia{border-radius:24px;aspect-ratio:1/1}
+.pd-media .pmedia{border-radius:24px;aspect-ratio:4/5;max-height:80vh}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap}
 .thumbs button{width:72px;height:72px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--sand)}
 .thumbs button.on{border-color:var(--ink)}
@@ -39,9 +39,9 @@
   </section>
 </main>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=3"></script>
-<script src="/assets/art.js?v=3"></script>
-<script src="/assets/app.js?v=3"></script>
+<script src="/assets/data.js?v=4"></script>
+<script src="/assets/art.js?v=4"></script>
+<script src="/assets/app.js?v=4"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, esc, money, media, card, cart } = Zunar, FIN = ZUNAR_FINISHES, COL = ZUNAR_COLLECTIONS, C = ZUNAR_CONFIG;
@@ -67,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="pd-media">
         <div class="pmedia">${photos ? media(p, finish, img) : ZunarArt.svg(p.id, finish)}${p.badge ? `<span class="ptag">${esc(p.badge)}</span>` : ""}</div>
         <div class="thumbs">${thumbs}</div>
+        ${p.video ? `<div style="margin-top:20px;display:flex;flex-direction:column;gap:10px"><div class="opt-label" style="margin:0">Watch it being made</div><video src="${esc(p.video)}" ${p.poster ? `poster="${esc(p.poster)}"` : ""} controls playsinline preload="none" style="width:min(100%,340px);aspect-ratio:9/16;border-radius:18px;background:#17171B;object-fit:cover"></video></div>` : ""}
         ${photos ? "" : `<p class="muted" style="font-size:13px;margin:0">Illustration of the design. Every piece is printed and painted by hand, so small variations are normal.</p>`}
       </div>
       <div class="pd-info">
@@ -93,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div style="border-top:1px solid var(--line2)">
           <details class="faq" open><summary>About this sculpture</summary><p>${esc(p.description)}</p></details>
           <details class="faq"><summary>Details</summary>
-            <dl class="specs" style="margin:14px 0 0"><dt>Material</dt><dd>PLA (plant‑based), hand‑painted</dd><dt>Sizes</dt><dd>${p.sizes.map((s) => esc(s[0])).join(", ")}</dd><dt>Weight</dt><dd>${esc(p.weight)}</dd><dt>Print time</dt><dd>About ${p.printHours} hours (small)</dd></dl></details>
+            <dl class="specs" style="margin:14px 0 0"><dt>Material</dt><dd>${esc(p.material || "PLA (plant‑based), hand‑painted")}</dd><dt>Size${p.sizes.length > 1 ? "s" : ""}</dt><dd>${p.sizes.map((s) => esc(s[0])).join(", ")}</dd>${p.weight ? `<dt>Weight</dt><dd>${esc(p.weight)}</dd>` : ""}${p.printHours ? `<dt>Print time</dt><dd>About ${p.printHours} hours (small)</dd>` : ""}<dt>Finish</dt><dd>${p.finishes.map((f) => esc(FIN[f].name)).join(", ")}</dd></dl></details>
           <details class="faq"><summary>Care</summary><p>Dust with a soft dry brush or cloth. Keep away from direct sun through glass, car dashboards and heaters — PLA softens above 55°C. Not for outdoor use.</p></details>
           <details class="faq"><summary>Shipping &amp; returns</summary><p>Every piece is made for you, so we can't take returns for a change of mind. If it arrives damaged, send us a photo within 48 hours of delivery and we will reprint it free. <a class="link-u" href="/help#returns">Read more</a></p></details>
         </div>
@@ -108,7 +109,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (b.dataset.qd) qty = Math.max(1, Math.min(10, qty + +b.dataset.qd));
     if (b.id === "add") { cart.add(p.id, size, finish, qty); Zunar.toast(`Added ${p.name} to your cart`); Zunar.openCart(true); return; }
     if (b.id === "buy") { cart.add(p.id, size, finish, qty); location.href = "/checkout"; return; }
+    const v = document.querySelector("#pd video"); const t = v ? v.currentTime : 0, playing = v && !v.paused;
     render();
+    const nv = document.querySelector("#pd video"); if (nv && t) { nv.currentTime = t; if (playing) nv.play(); }
   });
   render();
 

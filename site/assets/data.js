@@ -23,6 +23,7 @@ window.ZUNAR_FINISHES = {
   terracotta: { name: "Terracotta",   base: "#C0562F", bg: "#EADFD0" },
   stone:      { name: "Stone grey",   base: "#A9A49C", bg: "#E8E0D3" },
   gold:       { name: "Antique gold", base: "#C9A24A", bg: "#2A2A31" },
+  blackgold:  { name: "Black & gold, hand‑painted", base: "#1F1F24", bg: "#2A2A31" },
 };
 
 window.ZUNAR_COLLECTIONS = {
@@ -36,8 +37,23 @@ window.ZUNAR_COLLECTIONS = {
    sizes  = [label, extra ₹ over base price]
    images = optional real photos, e.g. ["/img/ganesha-1.jpg", "/img/ganesha-2.jpg"].
             While empty, the site draws a faceted illustration instead.
-   badge  = optional small label on the card ("New", "Bestseller"…)          */
+   badge  = optional small label on the card ("New", "Bestseller"…)
+   video  = optional making-of video shown on the product page
+   material / weight / printHours = optional details (left out if not set)   */
 window.ZUNAR_PRODUCTS = [
+  // ---------------- FEATURED (the first Instagram reel) ----------------
+  {
+    id: "swamy-ayyappa-light-sculpture", name: "Swamy Ayyappa Light Sculpture", collection: "divine",
+    price: 4499, badge: "New",                      // ← confirm the price before posting
+    sizes: [["One size", 0]],
+    finishes: ["blackgold"],
+    images: ["/img/ayyappa-1.jpg", "/img/ayyappa-2.jpg", "/img/ayyappa-3.jpg", "/img/ayyappa-4.jpg", "/img/ayyappa-5.jpg"],
+    video: "/video/ayyappa-reel.mp4", poster: "/video/ayyappa-reel.jpg",
+    short: "Swamy Ayyappa in black and gold, seated beneath a carved temple arch with a soft light above.",
+    description: "Swamy Ayyappa sits in his familiar yogic pose, the yoga‑patta band across his knees, beneath a carved temple arch. Every detail — the gold kireedam, the jewellery and the red‑and‑white garland — is painted by hand over a deep black body, and a soft light above the arch lifts the whole piece in the evening. Printed in fine layers, cleaned and refined by hand, then painted detail by detail. Made to order, for the pooja room or a Sabarimala devotee's home.",
+    material: "3D print, hand‑painted, with built‑in light",
+  },
+
   // ---------------- DIVINE ----------------
   {
     id: "vighnaharta-ganesha", name: "Vighnaharta Ganesha", collection: "divine",

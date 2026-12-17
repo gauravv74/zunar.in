@@ -10,7 +10,7 @@
 <meta property="og:description" content="Sculpted slowly, layer by layer. Hand-finished in India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 <style>
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:64px;padding-bottom:80px}
 .hero-art{flex:1 1 440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -40,7 +40,7 @@
     </div>
   </div>
   <div class="hero-art">
-    <a href="/product?id=vighnaharta-ganesha" class="pmedia tall" data-art="vighnaharta-ganesha:gold"></a>
+    <a href="/ayyappa" class="pmedia tall" data-art="swamy-ayyappa-light-sculpture:blackgold"><span class="ptag">New · Swamy Ayyappa</span></a>
     <a href="/product?id=dhyana-buddha" class="pmedia" data-art="dhyana-buddha:stone"></a>
     <a href="/product?id=lahar-wave" class="pmedia" data-art="lahar-wave:terracotta"></a>
   </div>
@@ -75,10 +75,10 @@
 <!-- Divine band -->
 <section id="divine" style="background:var(--ink);color:var(--bone)">
   <div class="zw" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:96px;padding-bottom:96px">
-    <a href="/product?id=mahadev-bust" class="pmedia" style="flex:1 1 420px;aspect-ratio:5/4;border-radius:24px" data-art="mahadev-bust:stone:#2A2A31"></a>
+    <a href="/ayyappa" class="pmedia" style="flex:1 1 420px;aspect-ratio:4/5;max-width:520px;border-radius:24px" data-art="swamy-ayyappa-light-sculpture:blackgold"></a>
     <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:22px">
       <h2 class="h2" style="font-size:clamp(40px,5vw,64px)">Old stories,<br><i>new forms.</i></h2>
-      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.65;color:#D9D2C5">Our Divine collection reimagines Ganesha, Buddha, Shiva and Krishna in clean, faceted lines — for the pooja corner, the work desk, or the shelf you look at every morning.</p>
+      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.65;color:#D9D2C5">Our Divine collection brings Swamy Ayyappa, Ganesha, Buddha, Shiva and Krishna home in clean lines and hand‑painted detail — for the pooja corner, the work desk, or the shelf you look at every morning.</p>
       <a href="/shop?c=divine" class="zbtn light" style="align-self:flex-start">Explore Divine</a>
     </div>
   </div>
@@ -130,9 +130,9 @@
 
 <div id="z-footer"></div>
 
-<script src="/assets/data.js?v=3"></script>
-<script src="/assets/art.js?v=3"></script>
-<script src="/assets/app.js?v=3"></script>
+<script src="/assets/data.js?v=4"></script>
+<script src="/assets/art.js?v=4"></script>
+<script src="/assets/app.js?v=4"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, card, esc } = Zunar, P = ZUNAR_PRODUCTS, COL = ZUNAR_COLLECTIONS, C = ZUNAR_CONFIG;
@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-art]").forEach((el) => {
     const [id, fin, bg] = el.dataset.art.split(":");
     const p = Zunar.byId(id);
-    el.innerHTML = p && p.images && p.images.length ? Zunar.media(p) : ZunarArt.svg(id, fin, bg ? { bgColor: bg } : {});
+    const tag = el.querySelector(".ptag"); el.innerHTML = p && p.images && p.images.length ? Zunar.media(p, fin, el.closest("#divine") ? 1 : 0) : ZunarArt.svg(id, fin, bg ? { bgColor: bg } : {}); if (tag) el.appendChild(tag);
   });
 
   const rep = { divine: ["vighnaharta-ganesha", "bone"], modern: ["gaanth-knot", "terracotta"], busts: ["muse-head", "stone"] };
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["What are the sculptures made of?", "They are printed in PLA, a plant‑based material made from corn starch, then sanded, primed and painted by hand."],
     ["How long does delivery take?", `Every piece is made to order. We print and finish it in ${C.makeDays} days, and it reaches most cities ${C.deliveryDays} days after dispatch.`],
     ["Can I choose a colour or size?", "Yes. Every sculpture comes in a few finishes and two sizes — pick them on the product page."],
-    ["How do I pay?", "Place your order through the checkout. We confirm it on WhatsApp and send a UPI or payment link. Printing starts once the payment is in."],
+    ["How do I pay?", "Pay securely at checkout with UPI, cards, netbanking or wallets through Razorpay. Your sculpture goes into making as soon as the payment is confirmed."],
     ["Do you make custom sculptures?", "We take a few custom and corporate orders each month. Write to us with your idea and we will send a quote."],
   ];
   $("#faq").innerHTML = faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");

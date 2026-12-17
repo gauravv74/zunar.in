@@ -1,0 +1,18 @@
+# Zunar order API (Razorpay). Install: /etc/systemd/system/zunar-api.service
+# Secrets live in /etc/zunar/api.env (not in git):
+#   RAZORPAY_KEY_ID=rzp_live_...  RAZORPAY_KEY_SECRET=...  ADMIN_TOKEN=<long random>
+[Unit]
+Description=Zunar order API
+After=network-online.target
+
+[Service]
+User=ubuntu
+EnvironmentFile=/etc/zunar/api.env
+Environment=PORT=5080 ORDERS_FILE=/var/lib/zunar/orders.jsonl NODE_ENV=production
+ExecStart=/usr/bin/node /var/www/zunar/server/api.js
+Restart=always
+RestartSec=3
+MemoryMax=120M
+
+[Install]
+WantedBy=multi-user.target

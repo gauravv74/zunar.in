@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body>
 <div id="z-header"></div>
@@ -19,7 +19,7 @@
 <div class="prose">
   <h2 id="shipping">Shipping</h2>
   <p>Every sculpture is made to order. We print, finish and pack it in <b><span class="c-make"></span> days</b>, then ship across India with a tracked courier. Most cities receive it <b><span class="c-deliv"></span> days</b> after dispatch.</p>
-  <ul><li>Free shipping on orders of <span class="c-free"></span> or more.</li><li>Below that, shipping is a flat <span class="c-fee"></span>.</li><li>You get a tracking link on WhatsApp as soon as your order ships.</li><li>We currently ship only within India.</li></ul>
+  <ul><li>Free shipping on orders of <span class="c-free"></span> or more.</li><li>Below that, shipping is a flat <span class="c-fee"></span>.</li><li>We message you a tracking link as soon as your order ships.</li><li>We currently ship only within India.</li></ul>
   <h2 id="returns">Returns &amp; damage</h2>
   <p>Because every piece is made for you, we can't accept returns for a change of mind. But we stand behind every sculpture:</p>
   <ul><li><b>Damaged in transit?</b> Send a photo and the unboxing video within 48 hours of delivery and we'll reprint it free.</li><li><b>Wrong item or finish?</b> We'll replace it at no cost.</li><li>Orders can be cancelled for a full refund until printing starts — usually within 24 hours of payment.</li></ul>
@@ -30,9 +30,9 @@
 <div style="max-width:720px;border-top:1px solid var(--line2)" id="faq-list"></div>
 </main>
 <div id="z-footer"></div>
-<script src="/assets/data.js?v=3"></script>
-<script src="/assets/art.js?v=3"></script>
-<script src="/assets/app.js?v=3"></script>
+<script src="/assets/data.js?v=4"></script>
+<script src="/assets/art.js?v=4"></script>
+<script src="/assets/app.js?v=4"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const C = ZUNAR_CONFIG, money = Zunar.money;
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("a.c-ig").forEach((a) => (a.href = "https://instagram.com/" + encodeURIComponent(C.instagram)));
   document.querySelectorAll("a.c-email").forEach((a) => (a.href = "mailto:" + C.email));
   const faq = [
-    ["How do I pay?", "After you place the order, we confirm it on WhatsApp and send a UPI or payment link. Printing starts once payment is received."],
+    ["How do I pay?", "Pay securely at checkout with UPI, cards, netbanking or wallets through Razorpay. Printing starts as soon as the payment is confirmed."],
     ["Do you offer cash on delivery?", "Not yet. Since every piece is made to order, we take payment before printing."],
     ["Can I choose a colour or size?", "Yes — every sculpture has a few finishes and two sizes on its product page. For a colour we don't list, ask us."],
     ["Do you make custom sculptures or bulk orders?", "Yes, a few each month — custom designs, logos as sculptures, and corporate or wedding gifts. Tell us about it on the contact page."],
