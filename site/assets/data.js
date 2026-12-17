@@ -45,7 +45,7 @@ window.ZUNAR_PRODUCTS = [
   // ---------------- DIVINE ----------------
   {
     id: "swamy-ayyappa-light-sculpture", name: "Swamy Ayyappa Light Sculpture", collection: "divine",
-    price: 4499, badge: "New",                      // ← confirm the price before posting
+    price: 4499, badge: "New",
     sizes: [["One size", 0]],
     finishes: ["blackgold"],
     images: ["/img/ayyappa-1.jpg", "/img/ayyappa-2.jpg", "/img/ayyappa-3.jpg", "/img/ayyappa-4.jpg", "/img/ayyappa-5.jpg"],
